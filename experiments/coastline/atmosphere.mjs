@@ -8,7 +8,7 @@ function pointAt(progress) {
 }
 export function roadPosition(progress) {
   const [x,y]=pointAt(progress),a=pointAt(Math.max(0,progress-.001)),b=pointAt(Math.min(.99999,progress+.001));
-  return {x,y,angle:Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+90,scale:.38+clamp((y-422)/188,0,1)*1.02};
+  return {x,y,angle:Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+90,scale:1.05+clamp((y-422)/188,0,1)*3.1};
 }
 export function advanceTraffic(current,delta,paused=false) {
   if(paused||!Number.isFinite(delta))return current;

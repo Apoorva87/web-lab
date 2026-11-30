@@ -1,5 +1,6 @@
 import {roadPosition,advanceTraffic,SKYLINE,skyHeight} from './atmosphere.mjs';
 import {frameFor} from './scene.mjs';
+import {vehicleGeometry} from './vehicle.mjs';
 const root=document.documentElement, viewport=document.querySelector('.viewport'),scenery=document.querySelector('.scenery');
 const NS='http://www.w3.org/2000/svg';
 function element(name,attrs={}){const el=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el;}
@@ -11,8 +12,6 @@ svg.innerHTML=`<defs>
 <radialGradient id="moon-surface" cx=".36" cy=".32"><stop stop-color="#fff9e6"/><stop offset=".7" stop-color="#e4e9eb"/><stop offset="1" stop-color="#a3bad3"/></radialGradient>
 <clipPath id="moon-disc"><circle r="11"/></clipPath>
 <radialGradient id="moon-limb" cx=".32" cy=".32" r=".8"><stop offset=".5" stop-color="#26364e" stop-opacity="0"/><stop offset="1" stop-color="#26364e" stop-opacity=".48"/></radialGradient>
-<linearGradient id="headlight-beam" gradientUnits="userSpaceOnUse" x1="0" y1="-4" x2="0" y2="-29"><stop stop-color="#fff1cd" stop-opacity=".45"/><stop offset=".35" stop-color="#fff0d0" stop-opacity=".17"/><stop offset="1" stop-color="#e0eaff" stop-opacity="0"/></linearGradient>
-<radialGradient id="tail-glow"><stop stop-color="#ff4936" stop-opacity=".38"/><stop offset="1" stop-color="#ff3625" stop-opacity="0"/></radialGradient>
 </defs>`;
 const night=element('g',{class:'night-sky','clip-path':'url(#night-sky)'});
 svg.append(element('rect',{class:'night-tone',width:1672,height:941,fill:'url(#sky-tone)'}));
@@ -46,22 +45,35 @@ moon.innerHTML=`<circle r="90" fill="url(#moon-halo)"/><circle r="11" fill="url(
 
 night.append(moon);svg.append(night);
 const traffic=element('g',{class:'road-traffic'}),cars=[];
-for(const [i,color] of ['#d5dfe3','#435d6c','#cdc5b8','#7a8996'].entries()){
+for(const [i,color] of ['#a3afb8','#3c5262','#a39887'].entries()){
  const car=element('g',{class:'road-car'});
- car.innerHTML=`<g class="car-road-light">
- <path d="M-2.1-4.4-6.5-28Q-1.5-31 2-28L-.9-4.4Z" fill="url(#headlight-beam)"/>
- <path d="M.9-4.4-2-28Q1.5-31 6.5-28L2.1-4.4Z" fill="url(#headlight-beam)"/>
- <ellipse cy="5.7" rx="4.5" ry="5.5" fill="url(#tail-glow)"/>
- </g><g class="car-body"><rect x="-2.3" y="-4.8" width="4.6" height="9.6" rx="1.3" fill="${color}" stroke="#111d2a" stroke-width=".5"/><path d="M-1.7-2H1.7L1.4.4H-1.4Z" fill="#172c3e"/><path d="M-1.5 2H1.5V3H-1.5Z" fill="#213b4a"/></g>
- <g class="car-headlights" fill="#fff5d9"><ellipse cx="-1.55" cy="-4.25" rx=".65" ry=".45"/><ellipse cx="1.55" cy="-4.25" rx=".65" ry=".45"/></g>
- <g class="car-taillights" fill="#ff4937"><rect x="-2.1" y="3.9" width="1.1" height=".7" rx=".22"/><rect x="1" y="3.9" width="1.1" height=".7" rx=".22"/></g>`;
- cars.push({node:car,offset:i*.247+.06});traffic.append(car);
+ cars.push({node:car,color,offset:i*.31+.09});traffic.append(car);
 }
 svg.append(traffic);scenery.append(svg);
 const glow=document.createElement('div');glow.className='moon-wash';glow.setAttribute('aria-hidden','true');scenery.append(glow);
 let progress=0,target=0,raf=0;
 const paused=()=>root.dataset.motion==='paused'||root.dataset.panelOpen==='true'||root.dataset.arriving==='true'||root.dataset.travel==='departing'||document.hidden;
-function drawCars(){for(const car of cars){const u=(progress+car.offset)%1,p=roadPosition(u);car.node.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.angle}) scale(${p.scale})`);car.node.setAttribute('opacity',Math.min(1,u/.035,(1-u)/.045));}}
+const points=values=>values.map(p=>p.join(',')).join(' ');
+function drawCars(){
+ for(const car of cars){
+  const u=(progress+car.offset)%1,p=roadPosition(u),model=vehicleGeometry(p.angle,p.scale,car.color);
+  car.node.setAttribute('transform',`translate(${p.x} ${p.y})`);
+  car.node.setAttribute('opacity',Math.min(1,u/.035,(1-u)/.045));
+  const shapes=[];
+  const add=(tag,attrs)=>shapes.push({tag,attrs});
+  const shadow=[[-1.05,-2.4,0],[1.05,-2.4,0],[1.05,2.4,0],[-1.05,2.4,0]].map(v=>{const q=model.project(v);return[q.x,q.y+.4];});
+  add('polygon',{points:points(shadow),fill:'#06101c',opacity:'.5'});
+  for(const side of [-1,1]){
+   // Several overlapping translucent ovals create a soft falloff on the asphalt.
+   const a=model.project([side*.6,2.3,0]),b=model.project([side*.7,5.6,0]);
+   const angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+   for(let j=0;j<3;j++)add('ellipse',{class:'car-road-light',cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,rx:Math.hypot(b.x-a.x,b.y-a.y)*(.58+j*.09),ry:p.scale*(.24+j*.14),transform:`rotate(${angle} ${(a.x+b.x)/2} ${(a.y+b.y)/2})`,fill:'#fff0ca','fill-opacity':.065-j*.015});
+  }
+  for(const face of model.faces)add('polygon',{points:points(face.points),fill:face.fill,class:face.kind==='headlight'?'car-headlights':face.kind==='taillight'?'car-taillights':'car-body'});
+  if(!car.shapes){car.shapes=shapes.map(({tag})=>element(tag));car.node.append(...car.shapes);}
+  shapes.forEach(({attrs},i)=>{for(const [key,value] of Object.entries(attrs))car.shapes[i].setAttribute(key,String(value));});
+ }
+}
 function resize(){
  const w=viewport.clientWidth,h=viewport.clientHeight,f=frameFor(w,h);
  svg.style.width=`${f.width}px`;svg.style.height=`${f.height}px`;svg.style.transform=`translate3d(${f.left}px,${f.top}px,0)`;

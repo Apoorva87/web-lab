@@ -71,13 +71,13 @@ The shared header now uses the same tagline, font sizing, spacing, and interacti
 on both scenes. Its only navigation link flies to the other scene.
 
 At night, an SVG star field and moon light the scene from the left. Stars are clipped
-above the hills; the sky tint fades smoothly across the horizon. Four small cars
+above the hills; the sky tint fades smoothly across the horizon. Three projected sedans
 follow a traced road spline when the visitor scrolls, swipes, or uses arrow/Page keys.
 The image and cars share crop coordinates, including a portrait crop that keeps the
-road visible. Traffic eases only after input and stops rendering when settled;
+road visible. Cars use a dimensional body, sloped windows, wheels, contact shadows, and soft headlight pools; their silhouettes foreshorten through bends. SVG nodes are reused during movement. Traffic eases only after input and stops rendering when settled;
 pause, reduced motion, dialogs, flight transitions, and hidden tabs suspend it.
 
-The connected journey has 29 automated checks at repository root (`npm test`). Native
+The connected journey has 31 automated checks at repository root (`npm test`). Native
 Safari checks cover the night scene, scrolling traffic, and the flight to Bayline
 with the phase preserved. Separate private-context checks cover 390 × 844 and
 1440 × 900 layouts. Real touch hardware, reduced-motion browser emulation, and
