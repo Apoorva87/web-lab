@@ -48,11 +48,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline
 
 .lockup { position: absolute; left: clamp(18px, 4vw, 56px); top: clamp(18px, 5vh, 52px); pointer-events: none; text-shadow: 0 2px 24px #0a0c2ccc; }
 .lockup p { margin: 0; }
-/* The name and brand: Playfair Display in cream, with a gold italic accent. */
-.brand { display: flex; align-items: center; gap: 14px; margin-bottom: .85rem !important; }
-.monogram { padding-right: 14px; border-right: 1px solid #f5f0e73d; font: italic 400 2.1rem/1 var(--display); letter-spacing: -.08em; color: var(--cream); }
-.brand-text { display: grid; gap: 4px; font-size: .92rem; line-height: 1.1; letter-spacing: .01em; color: var(--cream); }
-.brand-text small { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+/* The name: Playfair Display in cream, with a gold italic accent. */
 .name { font: 400 clamp(2.8rem, 6.6vw, 5.4rem)/.98 var(--display); letter-spacing: -.035em; color: var(--cream); }
 .name em, .sheet h2 em, .parchment h2 em, .quote h2 em { font-style: italic; color: var(--gold); }
 .role { font-size: clamp(.9rem, 1.4vw, 1.05rem); color: var(--dim); margin-top: .7em !important; max-width: 28ch; line-height: 1.45; }
@@ -314,8 +310,6 @@ dialog.is-quote .dismiss { right: auto; left: 0; top: -58px; background: #0f1238
   .sitenav { flex-wrap: wrap; gap: .4em .9em; max-width: calc(100vw - 10.4rem - 44px); font-size: .66rem; letter-spacing: 0; }
   dialog.is-quote { margin: auto auto 120px 16px; }
   .lockup { max-width: calc(100vw - 10.4rem - 36px); }
-  .brand-text small { display: none; }
-  .monogram { font-size: 1.8rem; padding-right: 11px; }
   .bearings button { min-width: 0; letter-spacing: .14em; padding-left: 6px; padding-right: 6px; }
   dialog.is-wide.is-destination { margin: auto clamp(16px, 5vw, 80px) auto auto; }
 dialog.is-card { margin: auto auto 16px; }
