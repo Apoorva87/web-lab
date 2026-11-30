@@ -51,4 +51,23 @@ No analytics, cookies, third-party scripts, runtime fetches, secrets, or backend
 - Reduced-motion behavior is implemented and inspected, but browser emulation and full keyboard traversal remain unverified.
 - Gallery destinations come from published repository homepages or the GitHub Pages API. Not every external destination was opened end to end.
 
-All implementation files are isolated to this experiment. No changes are required to other pages.
+The scene remains in this folder; lighting, identity, and journey behavior are shared with Bayline.
+
+
+## Connected journey revision
+
+`npm run dev` now starts the connected preview at port 8800; both `/bayline/` and
+`/coastline/` are available. `npm run build` writes a complete connected site into this
+experiment's `dist/`, with its root opening this scene. Use that complete output when
+hosting so the return link remains available. The historical root-gallery URLs remain
+supported through committed shared-asset mirrors.
+
+Lighting defaults to Automatic using California time, including DST. Manual dawn,
+daylight, golden hour, dusk, blue hour, and night selections persist across both scenes.
+The flight freezes the departure phase through the arrival reveal. A skip link and
+reduced-motion path avoid the animation; failure and Back restoration release the UI.
+
+The new journey has 26 passing automated checks at repository root (`npm test`). Its
+browser visual/interaction verification is still pending because the sandbox denied
+server/browser launch and native browser control timed out. Earlier visual checks in
+this README describe the previous independent scene only.

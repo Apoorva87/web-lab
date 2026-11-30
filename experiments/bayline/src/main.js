@@ -1,3 +1,4 @@
+import { PHASES, LABELS, LIGHT_KEY, readPreference, resolveLight } from '../shared/scene-lighting.mjs';
 // Bayline: a slow dusk flight above San Francisco. The aircraft follows a preset loop on
 // its own; arrow keys take over the steering and holding X builds speed. The three
 // destinations (Résumé, LinkedIn, GitHub) each live at a landmark: picking one boosts the
@@ -27,6 +28,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch { /* below */ }
 if (!renderer || !renderer.capabilities.isWebGL2) {
   $('.fallback').hidden = false; pilotEl.hidden = true; stage.classList.add('is-failed');
+  document.documentElement.dataset.sceneReady = 'true'; document.dispatchEvent(new Event('scene:ready'));
   throw new Error('WebGL2 unavailable');
 }
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -48,7 +50,8 @@ const { craft, glows, update: craftFx } = buildCraft(rig);
 const pilot = buildPilot(craft);
 
 let water, lights, landmarks, sights, boats, T, ready = false;
-const skyTex = new THREE.TextureLoader().load('assets/bayline-sky.webp', () => { if (ready) refreshEnv(); });
+let skySettled = false;
+const skyTex = new THREE.TextureLoader().load('assets/bayline-sky.webp', () => { skySettled = true; if (ready) refreshEnv(); }, undefined, () => { skySettled = true; });
 skyTex.wrapS = THREE.RepeatWrapping; skyTex.wrapT = THREE.ClampToEdgeWrapping;
 skyTex.colorSpace = THREE.NoColorSpace;
 skyTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -102,12 +105,41 @@ const PRESETS = {
   night: { name: 'Night', moon: true, sunEl: -14, sunC: [.2, .25, .4], ambLo: [.025, .03, .055], ambHi: [.07, .09, .2], lightsK: 1.75,
     grade: [.3, .38, .7, .62], sat: .55, sunK: 0, stars: 1, moonK: 1, key: [0x9fb6ff, .9], hemi: [0x4a5aa0, 0x120e22, .65], fog: .9, thr: .8 }
 };
-const TIME_KEYS = Object.keys(PRESETS);
-let timeKey = PRESETS[store.get('bayline-time')] ? store.get('bayline-time') : 'dusk', lightKey = '';
+// Preserve the original evening presets; dawn and daylight extend their vocabulary.
+PRESETS.dawn = { ...PRESETS.golden, name:'Dawn', lightEl:9, sunEl:4, sunC:[1.65,1.12,.97], ambHi:[.38,.43,.64], grade:[1,.96,1.03,1.03], key:[0xffd0b5,2.7] };
+PRESETS.day = { ...PRESETS.golden, name:'Daylight', lightEl:48, sunEl:42, sunC:[1.6,1.55,1.4], ambHi:[.52,.64,.8], grade:[.93,1.06,1.18,1.24], sat:.85, lightsK:.06, key:[0xfff4de,3.2], hemi:[0xb9d8f4,0x565c67,1.8], fog:.65 };
+const TIME_KEYS = ['auto', ...PHASES];
+let timePreference = globalThis.SceneArrival?.preference ?? readPreference({getItem:key => store.get(key)});
+let arrivalHeld = !!globalThis.SceneArrival && !globalThis.SceneArrivalExpired;
+let timeKey = arrivalHeld ? globalThis.SceneArrival.phase : resolveLight(timePreference), lightKey = '';
+document.documentElement.dataset.preference = timePreference;
+function chooseTime(key) {
+  if (document.documentElement.dataset.travel === 'departing') return;
+  timePreference = TIME_KEYS.includes(key) ? key : 'auto';
+  arrivalHeld = false;
+  store.set(LIGHT_KEY,timePreference);
+  document.documentElement.dataset.preference = timePreference;
+  applyTime(resolveLight(timePreference));
+}
+function refreshAutomatic() {
+  if (!ready || arrivalHeld || document.hidden || document.documentElement.dataset.travel === 'departing') return;
+  const next = resolveLight(timePreference);
+  if (next !== timeKey) applyTime(next);
+}
+setInterval(refreshAutomatic,60000);
+document.addEventListener('visibilitychange',refreshAutomatic);
+document.addEventListener('scene:travel-end', () => { arrivalHeld = false; refreshAutomatic(); });
+addEventListener('storage', event => {
+  if (event.key !== LIGHT_KEY || arrivalHeld || document.documentElement.dataset.travel === 'departing') return;
+  timePreference = readPreference({getItem:key=>store.get(key)});
+  document.documentElement.dataset.preference = timePreference;
+  if (ready) applyTime(resolveLight(timePreference));
+});
 function applyTime(key, instant) {
   const run = () => {
+    if (document.documentElement.dataset.travel === 'departing') return;
     const p = PRESETS[key];
-    timeKey = key; store.set('bayline-time', key);
+    timeKey = key; document.documentElement.dataset.light = key;
     U.uSunC.value.set(...p.sunC); U.uAmbLo.value.set(...p.ambLo); U.uAmbHi.value.set(...p.ambHi);
     U.uLightsK.value = p.lightsK; U.uSkyGrade.value.set(...p.grade); U.uSkySat.value = p.sat;
     U.uSunK.value = p.sunK; U.uStars.value = p.stars; U.uMoonK.value = p.moonK; U.uFogK.value = p.fog;
@@ -121,8 +153,8 @@ function applyTime(key, instant) {
     hemi.color.set(p.hemi[0]); hemi.groundColor.set(p.hemi[1]); hemi.intensity = p.hemi[2];
     bloomThreshold = p.thr;
     refreshEnv();
-    $('#time-name').textContent = p.name;
-    for (const b of document.querySelectorAll('.pick-list [data-time]')) b.setAttribute('aria-checked', String(b.dataset.time === key));
+    $('#time-name').textContent = `${p.name}${timePreference === 'auto' ? ' · Auto' : ''}`;
+    for (const b of document.querySelectorAll('.pick-list [data-time]')) b.setAttribute('aria-checked', String(b.dataset.time === timePreference));
   };
   if (instant || reducedMotion.matches) { run(); return; }
   const veil = $('.veil');
@@ -235,6 +267,34 @@ function fly(dt, still) {
   f.heading = wrap(f.heading + f.rate * dt);
   f.pos.x += Math.sin(f.heading) * f.speed * dt; f.pos.z -= Math.cos(f.heading) * f.speed * dt;
   f.pos.y += (Math.max(f.altT, floorAt(f.pos.x, f.pos.z)) - f.pos.y) * (1 - Math.exp(-dt * (.5 + f.speed * .004)));
+}
+
+/* Short cinematic departure; the actual route continues on the coastal page. */
+let travelFlight = null;
+document.addEventListener('scene:depart', () => {
+  if (!ready) return;
+  keys.clear(); pad.steer = 0; pad.boost = false;
+  shot = null; focus = null; dash = null; drag = null;
+  stage.classList.remove('is-viewing');
+  travelFlight = { t:0, heading:flight.heading, altitude:flight.pos.y };
+  flight.mode = 'travel'; lookT = 0; pitchT = .06;
+});
+document.addEventListener('scene:travel-end', () => {
+  if (travelFlight) { travelFlight = null; engageAuto(); trailReset = true; }
+});
+function stepTravel(dt) {
+  const t = travelFlight;
+  t.t += dt;
+  const u = Math.min(1,t.t / 2.3), ease = u*u*(3-2*u);
+  // Bank toward the ocean (west), then south along California's coast.
+  const target = -Math.PI * .68;
+  const old = flight.heading;
+  flight.heading = t.heading + wrap(target - t.heading) * ease;
+  flight.rate = clamp(wrap(flight.heading-old)/Math.max(dt,.001),-1,1);
+  flight.speed = 80 + 650*u*u;
+  flight.pos.x += Math.sin(flight.heading)*flight.speed*dt;
+  flight.pos.z -= Math.cos(flight.heading)*flight.speed*dt;
+  flight.pos.y = Math.max(t.altitude + 220*ease, floorAt(flight.pos.x,flight.pos.z));
 }
 
 /* ---------- destinations ---------- */
@@ -409,7 +469,7 @@ function frame(now) {
   const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
   const still = reducedMotion.matches;
   if (!still) clock += dt;
-  if (flight.mode === 'dash' && dash) stepDash(dt); else fly(dt, still);
+  if (travelFlight) stepTravel(dt); else if (flight.mode === 'dash' && dash) stepDash(dt); else fly(dt, still);
   const f = flight, rush = clamp((f.speed - CRUISE) / (TOP - CRUISE), 0, 1);
 
   lookIdle += dt;
@@ -487,7 +547,7 @@ function frame(now) {
   put(hud.speed, String(Math.min(9999, Math.round(f.speed * 3.6))).padStart(3, '0'));
   put(hud.alt, String(Math.round(f.pos.y)));
   put(hud.mode, f.mode === 'manual' ? 'MANUAL' : f.mode === 'dash' ? 'BOOST' : 'AUTOPILOT');
-  if (!live) { live = true; stage.classList.add('is-live'); }
+  if (!live && skySettled) { live = true; stage.classList.add('is-live'); document.documentElement.dataset.sceneReady = 'true'; document.dispatchEvent(new Event('scene:ready')); }
 }
 
 /* ---------- input ---------- */
@@ -526,10 +586,10 @@ addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDra
 addEventListener('blur', ev => { endDrag(ev); keys.clear(); pad.steer = 0; pad.boost = false; });
 const FLY_KEYS = new Set(['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'x']);
 document.addEventListener('keydown', ev => {
-  if (dialog.open || ev.altKey || ev.ctrlKey || ev.metaKey || ev.target.closest?.('input, textarea')) return;
+  if (document.documentElement.dataset.arriving === 'true' || document.documentElement.dataset.travel === 'departing' || dialog.open || ev.altKey || ev.ctrlKey || ev.metaKey || ev.target.closest?.('input, textarea')) return;
   const k = ev.key.toLowerCase();
   if (FLY_KEYS.has(k)) { ev.preventDefault(); if (flight.mode !== 'dash' && flight.mode !== 'parked') keys.add(k); }
-  else if (k === 't' && !ev.repeat) applyTime(TIME_KEYS[(TIME_KEYS.indexOf(timeKey) + 1) % TIME_KEYS.length]);
+  else if (k === 't' && !ev.repeat) chooseTime(TIME_KEYS[(TIME_KEYS.indexOf(timePreference) + 1) % TIME_KEYS.length]);
   else if (k === 'p' && !ev.repeat) swapPilot(1);
   else if (k === '=' || k === '+' || k === ']') { ev.preventDefault(); setThrottle(throttle + 6); }
   else if (k === '-' || k === '_' || k === '[') { ev.preventDefault(); setThrottle(throttle - 6); }
@@ -593,7 +653,7 @@ function closePickers() {
   for (const b of document.querySelectorAll('.pick-btn')) b.setAttribute('aria-expanded', 'false');
 }
 document.addEventListener('pointerdown', ev => { if (!ev.target.closest('.hangar')) closePickers(); if (!ev.target.closest('.waypoints')) setWaypoints(false); });
-buildPicker('time', TIME_KEYS.map(k => [k, PRESETS[k].name]), k => { if (k !== timeKey) applyTime(k); });
+buildPicker('time', TIME_KEYS.map(k => [k, LABELS[k]]), chooseTime);
 buildPicker('pilot', PILOTS.map(p => [p.id, p.name]), id => { const i = PILOTS.findIndex(p => p.id === id); if (i !== pilotIndex) swapPilot(i - pilotIndex); });
 
 const swapBtn = $('[data-swap]');
@@ -699,6 +759,7 @@ requestAnimationFrame(() => setTimeout(() => {
     // If the scene can't be built, drop the loader and show the plain links instead.
     console.error(err);
     stage.classList.add('is-failed'); $('.fallback').hidden = false; pilotEl.hidden = true;
+    document.documentElement.dataset.sceneReady = 'true'; document.dispatchEvent(new Event('scene:ready'));
     return;
   }
   setPilotState('loading');

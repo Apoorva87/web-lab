@@ -110,3 +110,22 @@ overflow on the phone.
   scene is procedural.
 - "Those who are happiest are those who do the most for others" is Booker T. Washington's,
   from *Up from Slavery* (1901).
+
+
+## Connected journey revision
+
+`npm run dev` now starts the connected preview at port 8800; both `/bayline/` and
+`/coastline/` are available. `npm run build` writes a complete connected site into this
+experiment's `dist/`, with its root opening this scene. Use that complete output when
+hosting so the return link remains available. The historical root-gallery URLs remain
+supported through committed shared-asset mirrors.
+
+Lighting defaults to Automatic using California time, including DST. Manual dawn,
+daylight, golden hour, dusk, blue hour, and night selections persist across both scenes.
+The flight freezes the departure phase through the arrival reveal. A skip link and
+reduced-motion path avoid the animation; failure and Back restoration release the UI.
+
+The new journey has 26 passing automated checks at repository root (`npm test`). Its
+browser visual/interaction verification is still pending because the sandbox denied
+server/browser launch and native browser control timed out. Earlier visual checks in
+this README describe the previous independent scene only.

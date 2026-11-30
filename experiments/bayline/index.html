@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-scene="bayline">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,11 +7,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ntIn4aDzdjUSBdyPQOBxQRQIh3Be6EMFOxDZnc5UO1I='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; media-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#0d1030">
   <meta name="description" content="Hover above San Francisco at dusk with Apoorva. Turn from the Golden Gate to the Bay Bridge, and point at the pilot to meet him.">
-  <title>Bayline — Apoorva’s Wayfinder</title>
-  <link rel="icon" href="assets/compass.svg" type="image/svg+xml">
-  <link rel="preload" as="font" type="font/woff2" href="assets/playfair-display.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/playfair-display-italic.woff2" crossorigin>
+  <title>Apoorva Karnik</title>
+  <link rel="icon" href="shared/assets/compass.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="shared/assets/playfair-display.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="shared/assets/playfair-display-italic.woff2" crossorigin>
+  <script src="shared/light-core.js"></script>
+  <script src="shared/boot.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shared/identity.css">
+  <link rel="stylesheet" href="shared/journey.css">
+  <script type="module" src="shared/journey.mjs"></script>
   <script src="resume.js" defer></script>
   <script type="importmap">
   { "imports": {
@@ -36,7 +41,7 @@
       <span class="load-line"></span>
     </div>
 
-    <header class="lockup">
+    <header class="lockup scene-identity">
       <p class="name">Apoorva <em>Karnik</em></p>
       <p class="role">Builder · Maker · Tinkerer</p>
       <nav class="sitenav" aria-label="Site">
@@ -113,5 +118,10 @@
     <button class="dismiss" type="button" aria-label="Close and return to the scene">×</button>
     <div id="panel-content"></div>
   </dialog>
+
+  <a class="scene-route" data-destination="coastline" href="../coastline/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 23 7-9-8-3 2-2 10 1 6-6 2 2-6 6 1 10-2 2-3-8-9 7Z"/></svg><span><small>California · Route 1</small>Fly to Big Sur</span></a>
+  <div class="travel-cover" aria-hidden="true"></div>
+  <div class="scene-identity travel-identity" aria-hidden="true"><span class="name">Apoorva <em>Karnik</em></span></div>
+  <div class="travel-controls"><span class="travel-caption" role="status"></span><a class="travel-skip" href="../coastline/">Skip flight</a></div>
 </body>
 </html>

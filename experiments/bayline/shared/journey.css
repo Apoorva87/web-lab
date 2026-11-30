@@ -1,0 +1,35 @@
+.travel-cover{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 52% 45%,var(--mist-glow),var(--mist) 76%);will-change:opacity;transition:none}
+.travel-cover:before,.travel-cover:after{content:'';position:absolute;inset:-40%;background:radial-gradient(ellipse at 35% 50%,var(--mist-glow),transparent 58%);opacity:.45;transform:translateX(-12%)}
+.travel-cover:after{transform:translateX(15%) rotate(15deg);opacity:.3}
+[data-arriving=true] .travel-cover{opacity:1}
+[data-travel=departing] .travel-cover{animation:travel-in 2.3s ease-in forwards}
+[data-travel=departing] .travel-cover:before{animation:mist-sweep 2.3s ease-out forwards}
+[data-travel=departing] .travel-cover:after{animation:mist-sweep 2.3s ease-in reverse forwards}
+.travel-controls{position:fixed;z-index:100;inset:auto 24px max(30px,env(safe-area-inset-bottom));display:none;align-items:center;justify-content:center;gap:24px;color:var(--cream);font:12px 'DM Sans',sans-serif;text-shadow:0 1px 8px #1119}
+[data-travel=departing] .travel-controls,[data-arriving=true] .travel-controls{display:flex}
+.travel-skip{color:inherit;border:1px solid #fff6;background:#172b4277;border-radius:24px;padding:12px 20px;min-height:44px;font:inherit;cursor:pointer;text-decoration:none}
+.travel-skip:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+[data-travel=departing] .scene-route{visibility:hidden}
+[data-travel=departing] .hotspots,[data-travel=departing] .scene-footer,[data-travel=departing] .rail,[data-travel=departing] .bearings,[data-travel=departing] .pilot{opacity:0;transition:opacity .35s;pointer-events:none}
+[data-travel=departing] .scene-identity{z-index:95}
+[data-arriving=true] .scene-identity{z-index:95}
+[data-travel=departing][data-scene=coastline] .scenery{animation:coast-rise 2.3s ease-in forwards}
+.travel-craft{position:fixed;z-index:80;left:32%;top:64%;width:clamp(130px,24vw,330px);height:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 12px 16px #030d2466);transform-origin:50% 50%}
+[data-travel=departing] .travel-craft{animation:craft-depart 2.2s cubic-bezier(.35,.05,.45,1) forwards}
+[data-light=night] .travel-craft{filter:brightness(.5) saturate(.65) drop-shadow(0 8px 12px #02081877)}
+[data-light=blue] .travel-craft{filter:brightness(.7) saturate(.7) hue-rotate(12deg)}
+[data-light=golden] .travel-craft,[data-light=dawn] .travel-craft{filter:sepia(.2) saturate(.9)}
+@keyframes travel-in{0%,25%{opacity:0}100%{opacity:1}}
+@keyframes mist-sweep{to{transform:translateX(15%)}}
+@keyframes coast-rise{to{transform:scale(1.09) translateY(3%)}}
+@keyframes craft-depart{0%{opacity:0;transform:translate(-25%,40%) scale(1.1) rotate(-12deg)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(100%,-110%) scale(.12) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.travel-cover,.travel-craft,.scenery{animation:none!important;transition:none!important}.travel-craft{display:none}}
+/* Only the arrival controls are interactive until the destination is revealed. */
+[data-arriving=true] .travel-cover{pointer-events:auto}
+[data-arriving=true] .scene-route{visibility:hidden}
+.travel-identity{position:fixed;z-index:95;pointer-events:none;opacity:0}
+[data-arriving=true] .travel-identity,[data-travel=departing] .travel-identity{opacity:1}
+[data-travel=departing] .landscape,[data-travel=departing] .light-wash{transition:none}
+.travel-craft:not([data-ready=true]){visibility:hidden}
+/* Pre-rendered variants already contain their phase's illumination. */
+[data-light] .travel-craft{filter:drop-shadow(0 12px 16px #030d2466)}

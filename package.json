@@ -1,0 +1,8 @@
+{
+  "name": "web-lab-journey", "private": true, "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve-journey.mjs",
+    "build": "node scripts/build-journey.mjs",
+    "test": "node scripts/sync-shared.mjs && node --test tests/*.test.mjs experiments/coastline/tests/*.test.mjs experiments/bayline/tests/*.test.mjs"
+  }
+}

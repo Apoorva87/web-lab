@@ -24,3 +24,9 @@
 @media(max-height:559px){.site-header{top:12px}.scene-footer{bottom:12px}.marker-label{margin-top:0;padding:8px 12px;min-width:138px}.marker-label strong{font-size:17px}.marker-label small{font-size:9px;margin-bottom:3px}.marker-label:before,.pin{display:none}.glass-panel{height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);padding:18px 22px}.panel-identity{margin-bottom:12px}.panel-header{margin-bottom:12px}.panel-header h2{font-size:26px;margin-bottom:4px}.panel-place{display:none}.panel-footer{margin-top:10px}.scene-controls{flex-direction:row;gap:12px}.location small{display:none}}
 
 .tile-preview{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#183746;border-bottom:1px solid #ffffff26}.panel-content{scrollbar-gutter:stable}
+
+/* Additional phases share the vocabulary used by the SF scene. */
+[data-light=golden]{--brightness:1.03;--saturation:1.1;--wash:rgba(244,185,95,.22)}
+[data-light=blue]{--brightness:.64;--saturation:.76;--wash:rgba(44,72,135,.3)}
+.marker-label strong,.panel-header h2,.glass-panel[data-kind=writing] .tile h3{font-family:var(--display)}
+[data-arriving=true] .landscape,[data-arriving=true] .light-wash{transition:none}
