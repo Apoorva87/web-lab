@@ -76,7 +76,9 @@ ground with a clear line of sight.
   Content-Security-Policy. The import map is the only inline script and is allowed by its
   SHA-256 hash — **recompute that hash if you edit the import map**. `blob:` is allowed for
   images and fetches because the glTF/VRM loader decodes embedded textures and dropped files
-  through blob URLs; `data:` images cover the CSS film-grain texture.
+  through blob URLs; `data:` images cover the CSS film-grain texture. GitHub Pages cannot send
+  headers, so `index.html` repeats the policy in a `<meta>` tag (without `frame-ancestors`,
+  which only works as a header).
 
 ## Validation
 

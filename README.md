@@ -9,6 +9,12 @@ A workspace for experiments with web technologies, interactive pages, graphics, 
 - **Good UI design:** make interactions clear, accessible, responsive, and consistent.
 - **Efficient by default:** choose appropriate tools, measure performance, and keep complexity proportional to the experiment.
 
+## Live site
+
+GitHub Pages serves this repository from `main` at https://apoorva87.github.io/web-lab/. The root
+`index.html` links to every experiment; each one runs from its own folder, so
+`experiments/<name>/` is served at `/web-lab/experiments/<name>/`.
+
 ## Organization
 
 Each project lives in `experiments/<name>/` and can use its own technology stack. Its README documents the question being explored, setup and run commands, validation, and findings.
