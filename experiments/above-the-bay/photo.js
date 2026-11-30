@@ -22,29 +22,33 @@ uniform sampler2D heroLow;uniform sampler2D coastLow;uniform sampler2D bayLow;un
 uniform float yaw;uniform float pitch;uniform float tfov;uniform float aspect;uniform float night;uniform float time;
 varying vec2 vUv;
 float edgeUV(float v){if(v<.08)return .08*exp((v-.08)/.08);if(v>.92)return 1.-.08*exp((.92-v)/.08);return v;}
-vec3 projected(sampler2D image,vec3 d,float a){float c=cos(a),s=sin(a);float depth=max(.0001,d.x*s-d.z*c);vec2 uv=vec2(.5+(d.x*c+d.z*s)/depth*.5/1.279941632,.5+d.y/depth*.5/.719967168);uv=vec2(edgeUV(uv.x),edgeUV(uv.y));return texture2D(image,uv).rgb;}
+vec2 panelUV(vec3 d,float a){float c=cos(a),s=sin(a);float depth=max(.0001,d.x*s-d.z*c);vec2 uv=vec2(.5+(d.x*c+d.z*s)/depth*.5/1.279941632,.5+d.y/depth*.5/.719967168);return vec2(edgeUV(uv.x),edgeUV(uv.y));}
+// Texture gradients come from how the view direction changes across the screen, measured once in main().
+// Implicit derivatives inside stitched()'s per-pixel branches are undefined: where neighbouring pixels took
+// different branches the GPU chose a tiny mip level and drew a thin, jagged dark line along each seam.
+vec3 projected(sampler2D image,vec3 d,float a,vec3 dx,vec3 dy){vec2 uv=panelUV(d,a);return textureGrad(image,uv,panelUV(d+dx,a)-uv,panelUV(d+dy,a)-uv).rgb;}
 // Three frequency bands: broad lighting continuity, medium cloud/terrain shape,
 // and a narrow detail transition to keep buildings and foreground rocks solid.
-vec3 fuse(sampler2D leftImage,sampler2D leftMid,sampler2D leftLow,float leftAngle,sampler2D rightImage,sampler2D rightMid,sampler2D rightLow,float rightAngle,vec3 d,float distance,float elevation){
+vec3 fuse(sampler2D leftImage,sampler2D leftMid,sampler2D leftLow,float leftAngle,sampler2D rightImage,sampler2D rightMid,sampler2D rightLow,float rightAngle,vec3 d,float distance,float elevation,vec3 dx,vec3 dy){
  float sky=smoothstep(-.05,.30,elevation);
  float fineWidth=mix(.018,.075,sky),middleWidth=mix(.075,.16,sky),lowWidth=.30;
  float fineWeight=smoothstep(-fineWidth,fineWidth,distance),middleWeight=smoothstep(-middleWidth,middleWidth,distance),lowWeight=smoothstep(-lowWidth,lowWidth,distance);
- vec3 a=projected(leftImage,d,leftAngle),b=projected(rightImage,d,rightAngle),am=projected(leftMid,d,leftAngle),bm=projected(rightMid,d,rightAngle),al=projected(leftLow,d,leftAngle),bl=projected(rightLow,d,rightAngle);
+ vec3 a=projected(leftImage,d,leftAngle,dx,dy),b=projected(rightImage,d,rightAngle,dx,dy),am=projected(leftMid,d,leftAngle,dx,dy),bm=projected(rightMid,d,rightAngle,dx,dy),al=projected(leftLow,d,leftAngle,dx,dy),bl=projected(rightLow,d,rightAngle,dx,dy);
  return clamp(mix(a-am,b-bm,fineWeight)+mix(am-al,bm-bl,middleWeight)+mix(al,bl,lowWeight),0.,1.);
 }
-vec3 stitched(vec3 d){float az=atan(d.x,-d.z),el=asin(clamp(d.y,-1.,1.));vec4 offsets=(texture2D(seams,vec2((clamp((el+1.221730476)/2.443460953,0.,1.)*191.+.5)/192.,.5))-.5)*.209439510;
+vec3 stitched(vec3 d,vec3 dx,vec3 dy){float az=atan(d.x,-d.z),el=asin(clamp(d.y,-1.,1.));vec4 offsets=(texture2D(seams,vec2((clamp((el+1.221730476)/2.443460953,0.,1.)*191.+.5)/192.,.5))-.5)*.209439510;
  float a=-2.356194490+offsets.r,b=-.785398163+offsets.g,c=.785398163+offsets.b,e=2.356194490+offsets.a;float feather=.30;
- if(az<a-feather)return projected(hills,d,3.141592654);
- if(az<a+feather)return fuse(hills,hillsMid,hillsLow,3.141592654,coast,coastMid,coastLow,-1.570796327,d,az-a,el);
- if(az<b-feather)return projected(coast,d,-1.570796327);
- if(az<b+feather)return fuse(coast,coastMid,coastLow,-1.570796327,hero,heroMid,heroLow,0.,d,az-b,el);
- if(az<c-feather)return projected(hero,d,0.);
- if(az<c+feather)return fuse(hero,heroMid,heroLow,0.,bay,bayMid,bayLow,1.570796327,d,az-c,el);
- if(az<e-feather)return projected(bay,d,1.570796327);
- if(az<e+feather)return fuse(bay,bayMid,bayLow,1.570796327,hills,hillsMid,hillsLow,3.141592654,d,az-e,el);
- return projected(hills,d,3.141592654);
+ if(az<a-feather)return projected(hills,d,3.141592654,dx,dy);
+ if(az<a+feather)return fuse(hills,hillsMid,hillsLow,3.141592654,coast,coastMid,coastLow,-1.570796327,d,az-a,el,dx,dy);
+ if(az<b-feather)return projected(coast,d,-1.570796327,dx,dy);
+ if(az<b+feather)return fuse(coast,coastMid,coastLow,-1.570796327,hero,heroMid,heroLow,0.,d,az-b,el,dx,dy);
+ if(az<c-feather)return projected(hero,d,0.,dx,dy);
+ if(az<c+feather)return fuse(hero,heroMid,heroLow,0.,bay,bayMid,bayLow,1.570796327,d,az-c,el,dx,dy);
+ if(az<e-feather)return projected(bay,d,1.570796327,dx,dy);
+ if(az<e+feather)return fuse(bay,bayMid,bayLow,1.570796327,hills,hillsMid,hillsLow,3.141592654,d,az-e,el,dx,dy);
+ return projected(hills,d,3.141592654,dx,dy);
 }
-void main(){vec2 q=vUv*2.-1.;vec3 r=normalize(vec3(q.x*aspect*tfov,q.y*tfov,-1.));float cp=cos(pitch),sp=sin(pitch),cy=cos(yaw),sy=sin(yaw);vec3 p=vec3(r.x,r.y*cp-r.z*sp,r.y*sp+r.z*cp);vec3 d=vec3(p.x*cy-p.z*sy,p.y,p.x*sy+p.z*cy);vec3 col=stitched(d);col*=vec3(1.-night*.38,1.-night*.26,1.-night*.10);float glow=sin(time*.3)*.004;col+=vec3(glow,glow*.6,glow*.2)*smoothstep(.5,.95,max(col.r,max(col.g,col.b)));gl_FragColor=vec4(col,1.);}`;
+void main(){vec2 q=vUv*2.-1.;vec3 r=normalize(vec3(q.x*aspect*tfov,q.y*tfov,-1.));float cp=cos(pitch),sp=sin(pitch),cy=cos(yaw),sy=sin(yaw);vec3 p=vec3(r.x,r.y*cp-r.z*sp,r.y*sp+r.z*cp);vec3 d=vec3(p.x*cy-p.z*sy,p.y,p.x*sy+p.z*cy);vec3 col=stitched(d,dFdx(d),dFdy(d));col*=vec3(1.-night*.38,1.-night*.26,1.-night*.10);float glow=sin(time*.3)*.004;col+=vec3(glow,glow*.6,glow*.2)*smoothstep(.5,.95,max(col.r,max(col.g,col.b)));gl_FragColor=vec4(col,1.);}`;
 async function load(){try{
  const names=['panorama','cinematic','coast','bay','headlands-connected'];
  const images=await Promise.all(names.map(name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=`assets/${name}.webp`;})));

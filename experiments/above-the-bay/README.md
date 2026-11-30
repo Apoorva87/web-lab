@@ -14,8 +14,15 @@ This folder started as the portable export of the site published at
   projects links, at the same size and position. The rules live in `lockup.css` and the tap toggle
   in `lockup.js`, so the export's own CSS and scripts are untouched. The name keeps the `.brand`
   class because `photo.js` and `app.js` reset the view when it is clicked.
-- The About card (`content.js`) links to the same places as Bayline's About panel: Writing,
-  Dashboards, Projects, LinkedIn, GitHub and 500px.
+- The About card (`content.js`) links to the résumé PDF (`assets/Apoorva-Karnik-CV.pdf`, a copy
+  of Bayline's, so this folder runs on its own) and to the same places as Bayline's About panel:
+  Writing, Dashboards, Projects, LinkedIn, GitHub and 500px.
+- Fixed thin, jagged dark lines along the seams where the paintings are stitched together
+  (the shader in `photo.js`). `stitched()` picks a painting with per-pixel branches, and
+  `texture2D` inside those branches relies on implicit derivatives, which GLSL leaves undefined
+  there: pixel blocks straddling a branch boundary sampled a tiny mip level. `projected()` now
+  samples with `textureGrad`, using gradients from the view direction's screen-space change,
+  measured once in `main()`. Mipmapping stays on, so zoomed-out views don't shimmer.
 
 ## Run
 
@@ -49,6 +56,9 @@ python3 -m http.server 8080 --bind 127.0.0.1
   Tab in a sensible order, Enter on a view button turns the view, and reduced motion raises no errors.
   The header's name, tagline and links measure the same as Bayline's at 1440×900; on phones they
   share its offsets and sizes, with the name on one line because there is no control column beside it.
+- Seam check: each of the six views was rendered with the fix and compared with a reference
+  rendered without mipmaps (identical at the default zoom, where the paintings are magnified).
+  No pixel differs by more than 40 levels; before the fix, 1,159 pixels along the seams did.
 - Known gap: the canvas takes keyboard focus (for arrow-key looking) but shows no focus ring.
 
 ## Credits and limitations

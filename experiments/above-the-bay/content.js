@@ -9,8 +9,9 @@ export const content = {
     'I like getting to the bare bones of a problem: questioning assumptions, following the details, and building an understanding I can trust.',
     'Away from the screen, landscape photography gives me another reason to slow down, look closely, and find a different perspective.'
   ],
-  // The same links as Bayline's About panel.
+  // The same links as Bayline's About panel, plus the résumé (a copy of Bayline's PDF).
   links: [
+    { label: 'Résumé (PDF)', url: 'assets/Apoorva-Karnik-CV.pdf' },
     { label: 'Writing', url: 'https://apoorvakarnik.top/blog' },
     { label: 'Dashboards', url: 'https://apoorvakarnik.top/dashboards' },
     { label: 'Projects', url: 'https://apoorvakarnik.top/projects' },
