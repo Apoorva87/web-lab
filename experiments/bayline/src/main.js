@@ -501,7 +501,7 @@ stage.addEventListener('wheel', ev => {
   turnLook(clamp(d * k, -160, 160) * .0011);
 }, { passive: false });
 stage.addEventListener('pointerdown', ev => {
-  if (!ev.isPrimary || ev.button !== 0 || shot || ev.target.closest('.pilot, .bearings, .pad, .rail, .sitenav')) return;
+  if (!ev.isPrimary || ev.button !== 0 || shot || ev.target.closest('.pilot, .bearings, .pad, .rail, .sitenav, .tagline')) return;
   drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, active: false };
   pilotEl.classList.remove('is-open'); pilotHit.setAttribute('aria-expanded', 'false');
   closePickers();
@@ -552,6 +552,9 @@ for (const b of document.querySelectorAll('[data-step]')) {
   for (const t of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(t, stop);
   b.addEventListener('click', ev => { if (ev.detail === 0) step(6); });   // keyboard
 }
+// The tagline shows what each role runs on: hover or focus on desktop, a tap on touch screens.
+const tagline = $('.tagline');
+tagline.addEventListener('click', () => tagline.classList.toggle('is-open'));
 const wpList = $('#wp-list'), wpToggle = $('.wp-toggle');
 wpList.innerHTML = PLACES.map((p, i) => `<li><button type="button" data-go="${p.id}"><span class="n">${pad2(i + 1)}</span><span class="wp-name">${p.name}</span>${p.principle ? '<span class="dot" title="A principle waits here"></span>' : ''}</button></li>`).join('');
 // The list starts folded under the settings; it folds again once a place is picked.
@@ -628,7 +631,7 @@ const SITE = 'https://apoorvakarnik.top', EMAIL = 'mailto:apoorvakarnik@gmail.co
 const links = `<nav class="profile-links" aria-label="Personal links"><a href="${SITE}/blog">Writing</a><a href="${SITE}/dashboards">Dashboards</a><a href="${SITE}/projects">Projects</a><a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a><a href="${PX500}" target="_blank" rel="noopener">500px</a></nav>`;
 const CARDS = {
   linkedin: `<article class="sheet card"><p class="byline">Downtown · LinkedIn</p><h2 id="panel-title">Let’s <em>connect.</em></h2>
-    <p>Platform architect and engineering manager: twelve-plus years of CPU performance modelling, silicon validation and hardware–software co-design.</p>
+    <p>Builder, maker, tinkerer: twelve-plus years of CPU performance modelling, silicon validation and hardware–software co-design.</p>
     <div class="actions"><a class="cta" href="${LINKEDIN}" target="_blank" rel="noopener">Open LinkedIn <span aria-hidden="true">↗</span></a><button type="button" data-open="resume">Read my résumé</button></div></article>`,
   github: `<article class="sheet card"><p class="byline">Bay Bridge · GitHub</p><h2 id="panel-title">Things I take <em>apart.</em></h2>
     <p>I enjoy reverse engineering things to see how they work. The code from those experiments lives here.</p>
