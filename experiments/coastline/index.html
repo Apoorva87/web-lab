@@ -14,15 +14,19 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="shared/identity.css">
   <link rel="stylesheet" href="shared/journey.css">
+  <script type="module" src="shared/identity.mjs"></script>
   <script type="module" src="shared/journey.mjs"></script>
   <script type="module" src="app.mjs"></script>
+  <script type="module" src="atmosphere-dom.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#places">Skip to places</a>
   <main class="journey" aria-label="Explore the coast">
     <div class="viewport">
       <div class="scenery" aria-hidden="true"><img class="landscape" src="assets/coast.jpg" alt="" width="1672" height="941" fetchpriority="high"><div class="light-wash"></div><div class="marine-layer"></div><div class="scene-shade"></div></div>
-      <header class="scene-identity"><a class="name" href="https://apoorvakarnik.top">Apoorva <em>Karnik</em></a></header>
+      <header class="scene-identity"><a class="name" href="https://apoorvakarnik.top">Apoorva <em>Karnik</em></a>
+      <p class="role tagline" tabindex="0"><b>Builder</b> <i>logic<span class="sr-only">,</span></i> <b>Maker</b> <i>craft<span class="sr-only">,</span></i> <b>Tinkerer</b> <i>curiosity</i></p>
+      <nav class="sitenav" aria-label="Travel"><a class="scene-route" data-destination="bayline" href="../bayline/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 23 7-9-8-3 2-2 10 1 6-6 2 2-6 6 1 10-2 2-3-8-9 7Z"/></svg><span>Fly to San Francisco</span></a></nav></header>
       <h1 class="sr-only">Writings, dashboards, and projects along the coast</h1>
       <div id="places" class="hotspots" tabindex="-1" aria-label="Places on the coast">
         <button class="hotspot" data-place="writing" aria-haspopup="dialog"><span class="pin" aria-hidden="true"></span><span class="marker-label"><small>Bixby Bridge</small><strong>Writings <span aria-hidden="true">＋</span></strong></span></button>
@@ -32,6 +36,7 @@
       </div>
       <footer class="scene-footer">
         <div class="location"><span class="route-badge" aria-label="California Route 1">CA<br><b>1</b></span><span>Big Sur, California<small id="pacific-clock">Along the Pacific</small></span></div>
+        <p class="road-hint">Scroll to follow the road</p>
         <div class="scene-controls">
           <details class="light-picker"><summary><span aria-hidden="true">☼</span><span id="light-label">Coastal light</span></summary><fieldset><legend>Set the coastal light</legend><label><input type="radio" name="light" value="auto" checked>Automatic <small>Pacific time</small></label><label><input type="radio" name="light" value="dawn">Dawn</label><label><input type="radio" name="light" value="day">Day</label><label><input type="radio" name="light" value="golden">Golden hour</label><label><input type="radio" name="light" value="blue">Blue hour</label><label><input type="radio" name="light" value="dusk">Dusk</label><label><input type="radio" name="light" value="night">Night</label></fieldset></details>
           <button class="motion-button" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg><span>Pause motion</span></button>
@@ -48,7 +53,6 @@
   <p class="sr-only" id="scene-status" role="status"></p>
   <noscript><div class="no-script">Explore <a href="https://apoorvakarnik.top/blog">writings</a>, <a href="https://apoorvakarnik.top/dashboards">dashboards</a>, <a href="https://github.com/Apoorva87">GitHub</a>, and <a href="https://apoorvakarnik.top/projects">projects</a>. Enable JavaScript for the coastal journey.</div></noscript>
 
-  <a class="scene-route" data-destination="bayline" href="../bayline/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 23 7-9-8-3 2-2 10 1 6-6 2 2-6 6 1 10-2 2-3-8-9 7Z"/></svg><span><small>Return to the bay</small>Fly to San Francisco</span></a>
   <div class="travel-cover" aria-hidden="true"></div>
   <div class="scene-identity travel-identity" aria-hidden="true"><span class="name">Apoorva <em>Karnik</em></span></div>
   <div class="travel-controls"><span class="travel-caption" role="status"></span><a class="travel-skip" href="../bayline/">Skip flight</a></div>

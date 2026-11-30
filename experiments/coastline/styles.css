@@ -30,3 +30,24 @@
 [data-light=blue]{--brightness:.64;--saturation:.76;--wash:rgba(44,72,135,.3)}
 .marker-label strong,.panel-header h2,.glass-panel[data-kind=writing] .tile h3{font-family:var(--display)}
 [data-arriving=true] .landscape,[data-arriving=true] .light-wash{transition:none}
+
+/* Night atmosphere and traffic share the photograph's coordinate system. */
+.coastal-atmosphere{position:absolute;inset:0;max-width:none;pointer-events:none;overflow:hidden}
+.night-sky,.night-tone{opacity:0;transition:opacity 2s}
+[data-light=night] .night-sky,[data-light=night] .night-tone{opacity:1}
+[data-light=blue] .night-sky,[data-light=blue] .night-tone{opacity:.28}
+.moon-wash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 8% 20%,#c2dbff30,transparent 65%);mix-blend-mode:screen;transition:opacity 2s}
+[data-light=night] .moon-wash{opacity:1}
+[data-light=night]{--brightness:.43;--saturation:.45;--wash:rgba(28,57,108,.4)}
+.car-lamps{opacity:.25}
+[data-light=night] .car-lamps,[data-light=blue] .car-lamps{opacity:1;filter:drop-shadow(0 0 1.6px #ffd1a8)}
+[data-light=dusk] .car-lamps{opacity:.7}
+[data-light=night] .road-car{filter:brightness(.75)}
+.twinkling-star{animation:starlight 6s ease-in-out infinite alternate}
+.twinkling-star:nth-child(3n){animation-delay:-2s}.twinkling-star:nth-child(5n){animation-delay:-4s}
+@keyframes starlight{to{opacity:.18}}
+[data-motion=paused] .twinkling-star,[data-page-hidden=true] .twinkling-star,[data-panel-open=true] .twinkling-star{animation-play-state:paused}
+[data-arriving=true] .night-sky,[data-arriving=true] .night-tone,[data-arriving=true] .moon-wash,[data-travel=departing] .night-sky,[data-travel=departing] .night-tone,[data-travel=departing] .moon-wash{transition:none}
+.road-hint{font-size:10px;letter-spacing:.06em;color:#e4edf0b3;margin:0 12px;text-align:center}
+@media(max-width:700px){.road-hint{display:none}}
+@media(prefers-reduced-motion:reduce){.twinkling-star{animation:none}.night-sky,.moon-wash{transition:none}.road-hint{display:none}}

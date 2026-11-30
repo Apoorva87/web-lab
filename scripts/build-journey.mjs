@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 export const root = new URL('../',import.meta.url);
 export const entries = {
  bayline:['index.html','styles.css','resume.js','src','assets','_headers'],
- coastline:['index.html','styles.css','app.mjs','lighting.mjs','scene.mjs','content.mjs','assets','_headers']
+ coastline:['index.html','styles.css','app.mjs','lighting.mjs','scene.mjs','atmosphere.mjs','atmosphere-dom.mjs','content.mjs','assets','_headers']
 };
 export async function buildJourney(output = new URL('dist/',root)) {
  await rm(output,{recursive:true,force:true});await mkdir(output,{recursive:true});

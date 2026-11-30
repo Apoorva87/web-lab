@@ -22,7 +22,7 @@ Override the preview port with `PORT=8800 npm run dev`. The build copies public 
 - The text-only Apoorva Karnik name, typography, and glass treatment are shared between the scene and all panels.
 - Thumbnails are local and lazy-loaded. Four come from repository screenshots; remaining SVGs are visibly labeled illustrated overviews. See `assets/previews/README.md` for provenance.
 - Panels lock the scene scroll, keep their close control visible, scroll their contents independently, and restore focus to the opener on close or Escape.
-- Automatic lighting follows `America/Los_Angeles`, including daylight-saving time: dawn 06:00–08:00, day 08:00–17:00, dusk 17:00–20:00, night otherwise. This is an artistic schedule, not a solar-position simulation.
+- Automatic lighting follows `America/Los_Angeles`, including daylight-saving time: dawn 06:00–08:00, day 08:00–16:00, golden hour 16:00–17:00, dusk 17:00–19:00, blue hour 19:00–20:00, night otherwise. This is an artistic schedule, not a solar-position simulation.
 - The light picker offers manual previews. Preferences persist locally when storage is available.
 - A slow translucent mist layer provides subtle ambient motion. The background remains stable so all landmarks stay available; this is not a water simulation or 3D scene.
 - Pause and reduced motion stop ambient mist; navigation stays usable. Hidden tabs and open dialogs suspend the mist animation.
@@ -67,7 +67,18 @@ daylight, golden hour, dusk, blue hour, and night selections persist across both
 The flight freezes the departure phase through the arrival reveal. A skip link and
 reduced-motion path avoid the animation; failure and Back restoration release the UI.
 
-The new journey has 26 passing automated checks at repository root (`npm test`). Its
-browser visual/interaction verification is still pending because the sandbox denied
-server/browser launch and native browser control timed out. Earlier visual checks in
-this README describe the previous independent scene only.
+The shared header now uses the same tagline, font sizing, spacing, and interaction
+on both scenes. Its only navigation link flies to the other scene.
+
+At night, an SVG star field and moon light the scene from the left. Stars are clipped
+above the hills; the sky tint fades smoothly across the horizon. Four small cars
+follow a traced road spline when the visitor scrolls, swipes, or uses arrow/Page keys.
+The image and cars share crop coordinates, including a portrait crop that keeps the
+road visible. Traffic eases only after input and stops rendering when settled;
+pause, reduced motion, dialogs, flight transitions, and hidden tabs suspend it.
+
+The connected journey has 29 automated checks at repository root (`npm test`). Native
+Safari checks cover the night scene, scrolling traffic, and the flight to Bayline
+with the phase preserved. Separate private-context checks cover 390 × 844 and
+1440 × 900 layouts. Real touch hardware, reduced-motion browser emulation, and
+console diagnostics remain unverified.

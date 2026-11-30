@@ -612,9 +612,6 @@ for (const b of document.querySelectorAll('[data-step]')) {
   for (const t of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(t, stop);
   b.addEventListener('click', ev => { if (ev.detail === 0) step(6); });   // keyboard
 }
-// The tagline shows what each role runs on: hover or focus on desktop, a tap on touch screens.
-const tagline = $('.tagline');
-tagline.addEventListener('click', () => tagline.classList.toggle('is-open'));
 const wpList = $('#wp-list'), wpToggle = $('.wp-toggle');
 wpList.innerHTML = PLACES.map((p, i) => `<li><button type="button" data-go="${p.id}"><span class="n">${pad2(i + 1)}</span><span class="wp-name">${p.name}</span>${p.principle ? '<span class="dot" title="A principle waits here"></span>' : ''}</button></li>`).join('');
 // The list starts folded under the settings; it folds again once a place is picked.

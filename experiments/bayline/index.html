@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="shared/identity.css">
   <link rel="stylesheet" href="shared/journey.css">
+  <script type="module" src="shared/identity.mjs"></script>
   <script type="module" src="shared/journey.mjs"></script>
   <script src="resume.js" defer></script>
   <script type="importmap">
@@ -44,9 +45,7 @@
     <header class="lockup scene-identity">
       <p class="name">Apoorva <em>Karnik</em></p>
       <p class="role tagline" tabindex="0"><b>Builder</b> <i>logic<span class="sr-only">,</span></i> <b>Maker</b> <i>craft<span class="sr-only">,</span></i> <b>Tinkerer</b> <i>curiosity</i></p>
-      <nav class="sitenav" aria-label="Site">
-        <a href="https://apoorvakarnik.top/blog">writing</a><a href="https://apoorvakarnik.top/dashboards">dashboards</a><a href="https://apoorvakarnik.top/projects">projects</a>
-      </nav>
+      <nav class="sitenav" aria-label="Travel"><a class="scene-route" data-destination="coastline" href="../coastline/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 23 7-9-8-3 2-2 10 1 6-6 2 2-6 6 1 10-2 2-3-8-9 7Z"/></svg><span>Fly to Big Sur</span></a></nav>
     </header>
 
     <p class="telemetry" aria-hidden="true">
@@ -119,7 +118,6 @@
     <div id="panel-content"></div>
   </dialog>
 
-  <a class="scene-route" data-destination="coastline" href="../coastline/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 23 7-9-8-3 2-2 10 1 6-6 2 2-6 6 1 10-2 2-3-8-9 7Z"/></svg><span><small>California · Route 1</small>Fly to Big Sur</span></a>
   <div class="travel-cover" aria-hidden="true"></div>
   <div class="scene-identity travel-identity" aria-hidden="true"><span class="name">Apoorva <em>Karnik</em></span></div>
   <div class="travel-controls"><span class="travel-caption" role="status"></span><a class="travel-skip" href="../coastline/">Skip flight</a></div>

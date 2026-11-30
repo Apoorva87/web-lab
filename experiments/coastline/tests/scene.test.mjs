@@ -27,3 +27,9 @@ test('all four destinations stay visible without scrolling, including landscape 
     });
   }
 });
+
+test('portrait crop keeps the foreground road visible for scroll-driven traffic', () => {
+  const frame=frameFor(390,844),scale=frame.width/1672;
+  const roadX=frame.left+1535*scale;
+  assert.ok(roadX>0&&roadX<390);
+});

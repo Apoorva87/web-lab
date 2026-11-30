@@ -9,7 +9,8 @@ export function frameFor(viewWidth, viewHeight) {
   const cover = Math.max(viewWidth / 1672, viewHeight / 941) * 1.025;
   const width = 1672 * cover;
   const height = 941 * cover;
-  return { width, height, left: clamp(viewWidth * .5 - .62 * width, viewWidth - width, 0), top: (viewHeight - height) * .45 };
+  const focalX = viewWidth < viewHeight ? .82 : .62;
+  return { width, height, left: clamp(viewWidth * .5 - focalX * width, viewWidth - width, 0), top: (viewHeight - height) * .45 };
 }
 export function markersFor(width, height) {
   const frame = frameFor(width, height);

@@ -13,13 +13,26 @@
 .scene-identity .name em{color:var(--gold);font-style:italic}
 .panel-identity{font-family:var(--display);font-size:23px;letter-spacing:-.03em;color:var(--cream)}
 .panel-identity em{color:var(--gold)}
-.scene-route{position:fixed;z-index:25;right:clamp(18px,4vw,56px);bottom:clamp(85px,13vh,125px);display:flex;align-items:center;gap:12px;min-height:46px;padding:9px 16px;border:1px solid #f5f0e750;border-radius:30px;background:#15243566;color:var(--cream);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font:12px/1.5 'DM Sans',sans-serif;text-decoration:none;transition:background .2s,transform .2s}
-.scene-route:hover{background:#314459aa;transform:translateY(-2px)}
-.scene-route svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.3}
-.scene-route small{display:block;color:#f3d6ad;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+/* Identical header layout and interactive tagline on both scenes. */
+.scene-identity{font-family:'DM Sans',system-ui,sans-serif;--dim:#f6efe6b3;--amber:#ffc46b;--mono:ui-monospace,'SF Mono',Menlo,monospace}
+.scene-identity p{margin:0}
+.role { font-size: clamp(.9rem, 1.4vw, 1.05rem); color: var(--dim); margin-top: .7em !important; line-height: 1.3; }
+/* Two bylines in step: each role sits over the quality it runs on. */
+/* Each role sits over what it runs on; the qualities appear on hover, focus or a tap. */
+.tagline { display: inline-grid !important; grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 1.25em; row-gap: .12em; pointer-events: auto; cursor: default; border-radius: 4px; }
+.tagline b { font-weight: 400; letter-spacing: .04em; color: var(--cream); transition: color .3s; }
+.tagline i { font: italic 400 1.02em/1.2 var(--display); color: var(--gold); opacity: 0; transform: translateY(-.35em); transition: opacity .35s ease, transform .35s ease; }
+.tagline i:nth-of-type(2) { transition-delay: .07s; }
+.tagline i:nth-of-type(3) { transition-delay: .14s; }
+.tagline:hover i, .tagline:focus-visible i, .tagline.is-open i { opacity: 1; transform: none; }
+.tagline:hover b, .tagline.is-open b { color: #fff; }
+.tagline:focus-visible { outline: 2px solid var(--amber); outline-offset: 6px; }
+
+.scene-identity .sitenav{display:flex;gap:1.4em;margin-top:.75em;pointer-events:auto;font:.74rem/1 var(--mono);letter-spacing:.06em}
+.scene-identity .scene-route{position:static;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:1px solid #f5f0e750;border-radius:26px;background:#15243566;color:var(--cream);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font:12px/1.5 'DM Sans',sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;transition:background .2s}
+.scene-identity .scene-route:hover{background:#314459aa;border-color:var(--gold)}
+.scene-route svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.3}
 .scene-route:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
-[data-scene=bayline] .scene-route{right:auto;left:clamp(18px,4vw,56px);bottom:120px}
-@media(max-width:700px){.scene-route{bottom:110px;right:18px;font-size:11px;padding:8px 13px}.scene-route small{font-size:8px}[data-scene=bayline] .scene-route{bottom:125px;left:18px}}
-@media(max-height:559px){.scene-identity{top:14px}.scene-identity .name{font-size:30px}.scene-route,[data-scene=bayline] .scene-route{bottom:65px;min-height:40px;padding:6px 12px}.scene-route small{display:none}}
-[data-scene=coastline]:has(.light-picker[open]) .scene-route{visibility:hidden}
+@media(max-width:640px){.scene-identity{max-width:calc(100vw - 10.4rem - 36px)}.scene-identity .tagline{grid-template-columns:auto auto;grid-template-rows:none;grid-auto-flow:row;column-gap:.6em;row-gap:.1em}.scene-identity .sitenav{font-size:.66rem;letter-spacing:0;max-width:none}.scene-identity .scene-route{font-size:11px;gap:7px;padding:7px 10px}}
+@media(max-height:559px){.scene-identity{top:14px}.scene-identity .name{font-size:30px}}
 .light-picker fieldset{max-height:calc(100dvh - 175px);overflow-y:auto;overscroll-behavior:contain}
