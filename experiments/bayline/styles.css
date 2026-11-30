@@ -51,7 +51,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline
 /* The name: Playfair Display in cream, with a gold italic accent. */
 .name { font: 400 clamp(2.8rem, 6.6vw, 5.4rem)/.98 var(--display); letter-spacing: -.035em; color: var(--cream); }
 .name em, .sheet h2 em, .parchment h2 em, .quote h2 em { font-style: italic; color: var(--gold); }
-.role { font-size: clamp(.9rem, 1.4vw, 1.05rem); color: var(--dim); margin-top: .7em !important; max-width: 28ch; line-height: 1.45; }
+.role { font-size: clamp(.9rem, 1.4vw, 1.05rem); letter-spacing: .04em; color: var(--dim); margin-top: .7em !important; max-width: 28ch; line-height: 1.45; }
 
 .telemetry {
   position: absolute; right: clamp(18px, 4vw, 56px); top: clamp(20px, 5vh, 56px); margin: 0;
