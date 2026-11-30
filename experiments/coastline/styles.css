@@ -39,10 +39,14 @@
 .moon-wash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 8% 20%,#c2dbff30,transparent 65%);mix-blend-mode:screen;transition:opacity 2s}
 [data-light=night] .moon-wash{opacity:1}
 [data-light=night]{--brightness:.43;--saturation:.45;--wash:rgba(28,57,108,.4)}
-.car-lamps{opacity:.25}
-[data-light=night] .car-lamps,[data-light=blue] .car-lamps{opacity:1;filter:drop-shadow(0 0 1.6px #ffd1a8)}
-[data-light=dusk] .car-lamps{opacity:.7}
-[data-light=night] .road-car{filter:brightness(.75)}
+.car-road-light{opacity:0;transition:opacity 2s}
+.car-headlights,.car-taillights{opacity:.35}
+[data-light=night] .car-road-light,[data-light=blue] .car-road-light{opacity:1}
+[data-light=dusk] .car-road-light{opacity:.45}
+[data-light=night] .car-headlights,[data-light=blue] .car-headlights,[data-light=dusk] .car-headlights{opacity:1;filter:drop-shadow(0 0 1.1px #fff0c4)}
+[data-light=night] .car-taillights,[data-light=blue] .car-taillights,[data-light=dusk] .car-taillights{opacity:1;filter:drop-shadow(0 0 1px #ff3928)}
+[data-light=night] .car-body{filter:brightness(.55)}
+[data-arriving=true] .car-road-light,[data-travel=departing] .car-road-light{transition:none}
 .twinkling-star{animation:starlight 6s ease-in-out infinite alternate}
 .twinkling-star:nth-child(3n){animation-delay:-2s}.twinkling-star:nth-child(5n){animation-delay:-4s}
 @keyframes starlight{to{opacity:.18}}

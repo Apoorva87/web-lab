@@ -9,7 +9,10 @@ svg.innerHTML=`<defs>
 <linearGradient id="sky-tone" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="360"><stop stop-color="#02091e" stop-opacity=".85"/><stop offset=".45" stop-color="#0c1e36" stop-opacity=".55"/><stop offset="1" stop-color="#162941" stop-opacity="0"/></linearGradient>
 <radialGradient id="moon-halo"><stop stop-color="#bddaff" stop-opacity=".23"/><stop offset=".24" stop-color="#bddaff" stop-opacity=".09"/><stop offset="1" stop-color="#bddaff" stop-opacity="0"/></radialGradient>
 <radialGradient id="moon-surface" cx=".36" cy=".32"><stop stop-color="#fff9e6"/><stop offset=".7" stop-color="#e4e9eb"/><stop offset="1" stop-color="#a3bad3"/></radialGradient>
-<linearGradient id="silver-water" x2="0" y2="1"><stop stop-color="#c7e2ff" stop-opacity=".13"/><stop offset="1" stop-color="#b9d4ef" stop-opacity="0"/></linearGradient>
+<clipPath id="moon-disc"><circle r="11"/></clipPath>
+<radialGradient id="moon-limb" cx=".32" cy=".32" r=".8"><stop offset=".5" stop-color="#26364e" stop-opacity="0"/><stop offset="1" stop-color="#26364e" stop-opacity=".48"/></radialGradient>
+<linearGradient id="headlight-beam" gradientUnits="userSpaceOnUse" x1="0" y1="-4" x2="0" y2="-29"><stop stop-color="#fff1cd" stop-opacity=".45"/><stop offset=".35" stop-color="#fff0d0" stop-opacity=".17"/><stop offset="1" stop-color="#e0eaff" stop-opacity="0"/></linearGradient>
+<radialGradient id="tail-glow"><stop stop-color="#ff4936" stop-opacity=".38"/><stop offset="1" stop-color="#ff3625" stop-opacity="0"/></radialGradient>
 </defs>`;
 const night=element('g',{class:'night-sky','clip-path':'url(#night-sky)'});
 svg.append(element('rect',{class:'night-tone',width:1672,height:941,fill:'url(#sky-tone)'}));
@@ -21,12 +24,37 @@ for(let i=0;i<155;i++){
  night.append(star);
 }
 const moon=element('g',{class:'moon'});
-moon.innerHTML='<circle r="90" fill="url(#moon-halo)"/><circle r="11" fill="url(#moon-surface)"/><ellipse cx="3" cy="-2" rx="3" ry="4" fill="#8c9bac" opacity=".13"/><circle cx="-3" cy="4" r="2" fill="#8c9bac" opacity=".12"/>';
+// Small irregular maria and crater rims retain detail without a costly texture filter.
+moon.innerHTML=`<circle r="90" fill="url(#moon-halo)"/><circle r="11" fill="url(#moon-surface)"/>
+<g clip-path="url(#moon-disc)">
+ <g fill="#697786" opacity=".34">
+  <path d="M-8-6Q-5-9-2-7L-1-4-3-2-2 1-5 3-8 1-9-3Z"/>
+  <path d="M0-8Q4-10 6-6L5-3 2-2 0-4Z"/>
+  <path d="M2-1Q6-4 8-1L9 2 6 4 4 2 1 3 0 1Z"/>
+  <path d="M-5 4L-1 3 1 5 0 7-3 8-6 6Z"/>
+ </g>
+ <g fill="none" stroke="#f8f4de" stroke-width=".18" opacity=".6">
+  <circle cx="-5.4" cy="-3.4" r="1.2"/><circle cx="3.1" cy="-5.8" r=".85"/>
+  <circle cx="2" cy="5.8" r="1.05"/><circle cx="-1.8" cy="1.2" r=".65"/>
+  <circle cx="7.4" cy="1" r=".6"/><circle cx="-7.7" cy="2.8" r=".5"/>
+ </g>
+ <g stroke="#f9f3df" stroke-width=".16" opacity=".38">
+  <path d="M2 5.8-1.6 2.9M2 5.8 5.2 2.2M2 5.8 6.6 6.9M2 5.8 1 10M2 5.8-2.5 8.8"/>
+ </g>
+ <circle r="11" fill="url(#moon-limb)"/>
+</g><circle r="10.85" fill="none" stroke="#fff9e6" stroke-opacity=".36" stroke-width=".2"/>`;
+
 night.append(moon);svg.append(night);
 const traffic=element('g',{class:'road-traffic'}),cars=[];
 for(const [i,color] of ['#d5dfe3','#435d6c','#cdc5b8','#7a8996'].entries()){
  const car=element('g',{class:'road-car'});
- car.innerHTML=`<rect x="-2.3" y="-4.8" width="4.6" height="9.6" rx="1.3" fill="${color}" stroke="#111d2a" stroke-width=".5"/><path d="M-1.7-2H1.7L1.4.4H-1.4Z" fill="#172c3e"/><path d="M-1.5 2H1.5V3H-1.5Z" fill="#213b4a"/><g class="car-lamps"><circle cx="-1.5" cy="-4" r=".65" fill="#fff2ca"/><circle cx="1.5" cy="-4" r=".65" fill="#fff2ca"/><circle cx="-1.5" cy="4" r=".75" fill="#f77a63"/><circle cx="1.5" cy="4" r=".75" fill="#f77a63"/></g>`;
+ car.innerHTML=`<g class="car-road-light">
+ <path d="M-2.1-4.4-6.5-28Q-1.5-31 2-28L-.9-4.4Z" fill="url(#headlight-beam)"/>
+ <path d="M.9-4.4-2-28Q1.5-31 6.5-28L2.1-4.4Z" fill="url(#headlight-beam)"/>
+ <ellipse cy="5.7" rx="4.5" ry="5.5" fill="url(#tail-glow)"/>
+ </g><g class="car-body"><rect x="-2.3" y="-4.8" width="4.6" height="9.6" rx="1.3" fill="${color}" stroke="#111d2a" stroke-width=".5"/><path d="M-1.7-2H1.7L1.4.4H-1.4Z" fill="#172c3e"/><path d="M-1.5 2H1.5V3H-1.5Z" fill="#213b4a"/></g>
+ <g class="car-headlights" fill="#fff5d9"><ellipse cx="-1.55" cy="-4.25" rx=".65" ry=".45"/><ellipse cx="1.55" cy="-4.25" rx=".65" ry=".45"/></g>
+ <g class="car-taillights" fill="#ff4937"><rect x="-2.1" y="3.9" width="1.1" height=".7" rx=".22"/><rect x="1" y="3.9" width="1.1" height=".7" rx=".22"/></g>`;
  cars.push({node:car,offset:i*.247+.06});traffic.append(car);
 }
 svg.append(traffic);scenery.append(svg);
