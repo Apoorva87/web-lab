@@ -63,3 +63,88 @@ document.addEventListener('visibilitychange', () => {
 updateLight();
 updateMotion();
 setInterval(() => { if (!document.hidden) updateLight(); }, 60_000);
+
+// One view, four destinations. Collection scrolling is contained in the dialog.
+const { PLACES, frameFor, markersFor } = await import('./scene.mjs');
+const { CONTENT, PREVIEWS } = await import('./content.mjs');
+const viewport = document.querySelector('.viewport');
+const landscape = document.querySelector('.landscape');
+const markers = [...document.querySelectorAll('.hotspot')];
+const panel = document.querySelector('.glass-panel');
+let requestedFrame = 0;
+let opener;
+function renderScene() {
+  requestedFrame = 0;
+  const width = viewport.clientWidth;
+  const height = viewport.clientHeight;
+  const frame = frameFor(width, height);
+  landscape.style.width = `${frame.width}px`;
+  landscape.style.height = `${frame.height}px`;
+  landscape.style.transform = `translate3d(${frame.left}px,${frame.top}px,0)`;
+  markersFor(width, height).forEach((place, index) => {
+    markers[index].style.left = `${place.left}px`;
+    markers[index].style.top = `${place.top}px`;
+  });
+}
+function scheduleScene() {
+  if (!requestedFrame && !document.hidden) requestedFrame = requestAnimationFrame(renderScene);
+}
+new ResizeObserver(scheduleScene).observe(viewport);
+document.addEventListener('visibilitychange', scheduleScene);
+
+function makeLink(url) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+function openPanel(id, button) {
+  const content = CONTENT[id];
+  if (!content || panel.open) return;
+  opener = button;
+  picker.open = false;
+  panel.dataset.kind = id;
+  panel.querySelector('.panel-place').textContent = PLACES.find(stop => stop.id === id).place;
+  panel.querySelector('#panel-title').textContent = content.title;
+  panel.querySelector('#panel-description').textContent = content.subtitle;
+  const tiles = panel.querySelector('.tile-grid');
+  tiles.replaceChildren();
+  for (const [title, description, category, url] of content.items) {
+    const tile = makeLink(url);
+    tile.className = 'tile';
+    if (PREVIEWS[url]) {
+      const image = document.createElement('img');
+      image.className = 'tile-preview';
+      image.src = `assets/previews/${PREVIEWS[url]}`;
+      image.alt = '';
+      image.width = 640; image.height = 360;
+      image.loading = 'lazy'; image.decoding = 'async';
+      tile.append(image);
+    }
+    for (const [tag, text] of [['small', category], ['h3', title], ['p', description]]) {
+      const element = document.createElement(tag); element.textContent = text; tile.append(element);
+    }
+    const arrow = document.createElement('span');
+    arrow.className = 'external'; arrow.textContent = '↗'; arrow.setAttribute('aria-hidden', 'true'); tile.append(arrow);
+    tiles.append(tile);
+  }
+  const all = makeLink(content.all[1]); all.className = 'all-link'; all.textContent = content.all[0];
+  panel.querySelector('.all-link').replaceWith(all);
+  root.dataset.panelOpen = 'true';
+  panel.showModal();
+  panel.querySelector('.panel-content').scrollTop = 0;
+}
+markers.forEach(button => button.addEventListener('click', () => openPanel(button.dataset.place, button)));
+panel.querySelector('.close-panel').addEventListener('click', () => panel.close());
+panel.addEventListener('click', event => {
+  if (event.target !== panel) return;
+  const bounds = panel.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) panel.close();
+});
+panel.addEventListener('close', () => {
+  root.dataset.panelOpen = 'false';
+  opener?.focus({ preventScroll: true });
+  scheduleScene();
+});
+scheduleScene();

@@ -1,6 +1,6 @@
 # Coastline
 
-A quiet reading room for writing, dashboards, and links, set against a Big Sur Highway 1 coastal landscape.
+A full-screen coastal scene with four always-visible destinations: writings, dashboards, GitHub Pages, and projects in translucent glass panels.
 
 ## Run
 
@@ -17,13 +17,17 @@ Override the preview port with `PORT=8800 npm run dev`. The build copies public 
 
 ## Design and behavior
 
-- Full-viewport coastal scene, editorial typography, selected writing, dashboard links, and profile links.
+- All four destinations are visible immediately: Bixby Bridge → writings; Pacific Ocean → dashboards; hills → GitHub Pages; center → projects. No scrolling is required to find a link. On narrow screens, a two-column marker arrangement keeps every destination reachable.
+- Native dialog panels have independently scrollable collections: rectangular writing tiles and compact, thumbnail-first dashboard/gallery/project cards. The gallery has nine experiments. External tiles open in new tabs with `noopener noreferrer`.
+- The Apoorva Karnik name, coast mark, typography, and glass treatment are shared between the scene and all panels.
+- Thumbnails are local and lazy-loaded. Four come from repository screenshots; remaining SVGs are visibly labeled illustrated overviews. See `assets/previews/README.md` for provenance.
+- Panels lock the scene scroll, keep their close control visible, scroll their contents independently, and restore focus to the opener on close or Escape.
 - Automatic lighting follows `America/Los_Angeles`, including daylight-saving time: dawn 06:00–08:00, day 08:00–17:00, dusk 17:00–20:00, night otherwise. This is an artistic schedule, not a solar-position simulation.
 - The light picker offers manual previews. Preferences persist locally when storage is available.
-- Slow photograph drift and a translucent mist layer provide subtle motion; this is not a water simulation or panoramic scene.
-- Motion can be paused, stops in hidden tabs, and respects the operating system's reduced-motion preference.
+- A slow translucent mist layer provides subtle ambient motion. The background remains stable so all landmarks stay available; this is not a water simulation or 3D scene.
+- Pause and reduced motion stop ambient mist; navigation stays usable. Hidden tabs and open dialogs suspend the mist animation.
 - Semantic links and native radio controls support keyboard access. Escape closes the light picker and restores focus.
-- Content is a curated snapshot of https://apoorvakarnik.top/ and https://apoorvakarnik.top/blog, retrieved November 29, 2026. Update titles and destinations in `index.html`; there is no live feed or backend.
+- Content is a curated November 29, 2026 snapshot of https://apoorvakarnik.top/blog, https://apoorvakarnik.top/dashboards, https://apoorvakarnik.top/projects, and the public Apoorva87 GitHub repository/Pages API. Update `content.mjs`; there is no live feed or backend.
 - Dashboard artwork is decorative, not a data visualization or a representation of measured values.
 
 ## Assets
@@ -39,10 +43,12 @@ No analytics, cookies, third-party scripts, runtime fetches, secrets, or backend
 
 ## Verification
 
-- Unit tests: lighting boundaries, Pacific timezone/DST, manual overrides, and invalid preference fallback.
-- Safari visual checks: a normal maximized visitor window, plus 1440 × 900 desktop and 390 × 844 phone views in a separate private browsing context.
-- Manually verified light selection, Escape focus return, pause/resume, anchor navigation, writing layout, dashboard layout, and hero viewport coverage.
-- Automated Playwright checks were blocked by the shared browser profile and local process sandbox. Reduced-motion implementation was inspected but OS-level emulation, full keyboard traversal, and a complete accessibility audit were not performed.
-- External destinations were taken from the source site; some were unavailable to the retrieval tool, so not every destination was verified end to end.
+- `npm test`: seven tests cover lighting boundaries, Pacific timezone/DST, overrides, viewport coverage, four simultaneously reachable non-overlapping markers, safe content destinations, and preview asset availability.
+- `npm run build`: copies only public assets/modules to `dist/`.
+- Native Safari: maximized visitor scene, writing/dashboard/gallery panels, Escape focus return, gallery scrolling with fixed close/identity/footer, and scene preservation verified visually.
+- Separate private Safari context: 390 × 844 phone, 667 × 375 landscape phone, and 1440 × 900 desktop inspected. Returned to the normal maximized visitor preview and verified full viewport coverage.
+- Automated browser checks were blocked by the shared Playwright profile. Dynamic mobile toolbar collapse and real touch hardware were not tested.
+- Reduced-motion behavior is implemented and inspected, but browser emulation and full keyboard traversal remain unverified.
+- Gallery destinations come from published repository homepages or the GitHub Pages API. Not every external destination was opened end to end.
 
 All implementation files are isolated to this experiment. No changes are required to other pages.

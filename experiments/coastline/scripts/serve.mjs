@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const allowed = new Set(['index.html', 'styles.css', 'app.mjs', 'lighting.mjs']);
+const allowed = new Set(['index.html', 'styles.css', 'app.mjs', 'lighting.mjs', 'scene.mjs', 'content.mjs']);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.mjs': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.txt': 'text/plain' };
 const server = http.createServer(async (req, res) => {
   try {
