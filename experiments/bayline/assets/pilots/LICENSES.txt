@@ -1,0 +1,17 @@
+Pilot characters for Bayline (index.html)
+
+These are VRoid sample avatars by pixiv, repacked with smaller textures (1024 px)
+so they load faster. Geometry, rigs, expressions and the embedded VRM licence
+metadata are unchanged.
+
+shinobi.vrm   AvatarSample_C (VRoid Studio sample) by pixiv / VRoid.
+              pixiv's sample-model terms: free for anyone to use, for profit or not,
+              no credit required; not CC0 (do not relabel it as CC0, do not resell it,
+              do not build a character-creation service from its data).
+              https://vroid.pixiv.help/hc/en-us/articles/4402394424089
+
+hoodie.vrm    HairSample_Male by pixiv / VRoid. CC0.
+              https://vroid.pixiv.help/hc/en-us/articles/4402614652569
+
+student.vrm   Sakurada Fumiriya by pixiv / VRoid. CC0.
+              https://vroid.pixiv.help/hc/en-us/articles/360014788554
