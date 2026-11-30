@@ -19,7 +19,7 @@ Override the preview port with `PORT=8800 npm run dev`. The build copies public 
 
 - All four destinations are visible immediately: Bixby Bridge → writings; Pacific Ocean → dashboards; hills → GitHub Pages; center → projects. No scrolling is required to find a link. On narrow screens, a two-column marker arrangement keeps every destination reachable.
 - Native dialog panels have independently scrollable collections: rectangular writing tiles and compact, thumbnail-first dashboard/gallery/project cards. The gallery has nine experiments. External tiles open in new tabs with `noopener noreferrer`.
-- The Apoorva Karnik name, coast mark, typography, and glass treatment are shared between the scene and all panels.
+- The text-only Apoorva Karnik name, typography, and glass treatment are shared between the scene and all panels.
 - Thumbnails are local and lazy-loaded. Four come from repository screenshots; remaining SVGs are visibly labeled illustrated overviews. See `assets/previews/README.md` for provenance.
 - Panels lock the scene scroll, keep their close control visible, scroll their contents independently, and restore focus to the opener on close or Escape.
 - Automatic lighting follows `America/Los_Angeles`, including daylight-saving time: dawn 06:00–08:00, day 08:00–17:00, dusk 17:00–20:00, night otherwise. This is an artistic schedule, not a solar-position simulation.
