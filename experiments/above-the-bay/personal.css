@@ -1,0 +1,33 @@
+#personal-layer{position:fixed;inset:0;z-index:7;pointer-events:none;color:#f5f0e7;font-family:'DM Sans',system-ui,sans-serif}
+#personal-layer[hidden],#personal-layer [hidden]{display:none!important}
+#personal-layer button,#personal-layer a{font:inherit;-webkit-tap-highlight-color:transparent}
+#personal-layer button{color:inherit;cursor:pointer}
+#personal-layer button:focus-visible,#personal-layer a:focus-visible{outline:2px solid #f7deaa;outline-offset:5px}
+.personal-about{position:absolute;left:40px;bottom:102px;pointer-events:auto;border:1px solid #ffffff38;border-radius:24px;padding:10px 17px;background:#14263160;backdrop-filter:blur(14px);font-size:14px!important;letter-spacing:.02em;transition:background .2s,border-color .2s}
+.personal-about::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#e8d6b3;margin:0 9px 2px 0}
+.personal-about:hover{background:#142631b0;border-color:#ffffff75}
+.personal-character-hint{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;padding:10px 15px;border:1px solid #ffffff38;border-radius:24px;background:#142631ad;backdrop-filter:blur(12px);font-size:14px;box-shadow:0 4px 25px #0002}
+#world.personal-character-hover{cursor:pointer}
+.personal-marker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 14px 7px 10px;border:1px solid #ffffff30;border-radius:25px;background:#14263165;backdrop-filter:blur(10px);box-shadow:0 2px 18px #0001;transition:background .2s,border-color .2s;white-space:nowrap;font-size:14px!important}
+.personal-marker:hover,.personal-marker[aria-expanded=true]{background:#172a36cf;border-color:#eee4c770}
+.personal-marker-dot{position:relative;display:block;width:7px;height:7px;background:#f1e3c7;border-radius:50%;box-shadow:0 0 0 4px #f1e3c71c}
+.personal-marker-label{letter-spacing:.02em;text-shadow:0 1px 5px #0005}
+.personal-card{position:absolute;pointer-events:auto;box-sizing:border-box;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 145px);overflow-y:auto;overscroll-behavior:contain;padding:28px;background:linear-gradient(140deg,#1c3039f2,#11222bf2);backdrop-filter:blur(24px);border:1px solid #f1e3c738;border-radius:18px;box-shadow:0 20px 70px #0004;animation:personal-appear .18s ease-out}
+.personal-card.personal-profile{width:min(405px,calc(100vw - 32px))}
+.personal-dismiss{position:absolute;right:10px;top:8px;display:grid;place-items:center;width:38px;height:38px;background:transparent;border:0;border-radius:50%;font-size:26px!important;font-weight:300!important;color:#eee6d9!important;line-height:1}
+.personal-dismiss:hover{background:#ffffff13}
+.personal-eyebrow{margin:0 24px 16px 0;color:#d3c7ac;font-size:11px;line-height:1.5;letter-spacing:.14em}
+.personal-card-title{font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1.22;font-weight:400;margin:0 0 20px;letter-spacing:-.025em}
+.personal-bio{font-size:16px;line-height:1.75;color:#e0e3e1;margin:0 0 15px}
+.personal-links{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.personal-links a{display:block;color:#f4ebda;text-decoration:none;font-size:14px;padding:10px 15px;border:1px solid #ffffff38;border-radius:8px;transition:background .2s}
+.personal-links a:hover{background:#ffffff12}
+.personal-quote{font-family:'Playfair Display',Georgia,serif;font-size:23px;line-height:1.5;letter-spacing:-.01em;margin:0 0 21px;color:#faf1df}
+.personal-byline{font-size:12px;color:#c6cdcc;margin:0 0 22px;letter-spacing:.025em}
+.personal-share{border:0;border-top:1px solid #ffffff24;border-radius:0;background:transparent;padding:16px 0 0;font-size:14px!important;color:#e4d9c1!important;text-align:left;width:100%;min-height:44px}
+.personal-share:hover{color:#fff!important}
+.personal-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden-ui #personal-layer{display:none}
+@keyframes personal-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.personal-about{left:24px;top:83px;bottom:auto;padding:9px 14px}.personal-card{padding:25px;max-height:calc(100dvh - 130px)}.personal-card-title{font-size:26px}.personal-marker{padding:7px 12px;font-size:14px!important}.personal-quote{font-size:21px}.personal-bio{font-size:16px;line-height:1.65}.personal-eyebrow{font-size:10px}.personal-character-hint{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.personal-card{animation:none}.personal-marker,.personal-about{transition:none}}
