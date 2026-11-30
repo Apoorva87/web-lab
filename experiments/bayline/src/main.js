@@ -26,7 +26,7 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch { retu
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch { /* below */ }
 if (!renderer || !renderer.capabilities.isWebGL2) {
-  $('.fallback').hidden = false; pilotEl.hidden = true;
+  $('.fallback').hidden = false; pilotEl.hidden = true; stage.classList.add('is-failed');
   throw new Error('WebGL2 unavailable');
 }
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -627,19 +627,25 @@ const LINKEDIN = 'https://www.linkedin.com/in/apoorva-karnik-a1830738/', GITHUB 
 const SITE = 'https://apoorvakarnik.top', EMAIL = 'mailto:apoorvakarnik@gmail.com';
 const links = `<nav class="profile-links" aria-label="Personal links"><a href="${SITE}/blog">Writing</a><a href="${SITE}/dashboards">Dashboards</a><a href="${SITE}/projects">Projects</a><a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a><a href="${PX500}" target="_blank" rel="noopener">500px</a></nav>`;
 const CARDS = {
-  linkedin: `<article class="sheet card"><p class="byline">Downtown · LinkedIn</p><h2 id="panel-title">Let’s connect.</h2>
+  linkedin: `<article class="sheet card"><p class="byline">Downtown · LinkedIn</p><h2 id="panel-title">Let’s <em>connect.</em></h2>
     <p>Platform architect and engineering manager: twelve-plus years of CPU performance modelling, silicon validation and hardware–software co-design.</p>
     <div class="actions"><a class="cta" href="${LINKEDIN}" target="_blank" rel="noopener">Open LinkedIn <span aria-hidden="true">↗</span></a><button type="button" data-open="resume">Read my résumé</button></div></article>`,
-  github: `<article class="sheet card"><p class="byline">Bay Bridge · GitHub</p><h2 id="panel-title">Things I take apart.</h2>
+  github: `<article class="sheet card"><p class="byline">Bay Bridge · GitHub</p><h2 id="panel-title">Things I take <em>apart.</em></h2>
     <p>I enjoy reverse engineering things to see how they work. The code from those experiments lives here.</p>
     <div class="actions"><a class="cta" href="${GITHUB}" target="_blank" rel="noopener">Open GitHub <span aria-hidden="true">↗</span></a><button type="button" data-open="about">About me</button></div></article>`
 };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Display titles end on a gold italic phrase: what follows the last comma, or else the last word.
+function accent(t) {
+  const c = t.lastIndexOf(', '), k = c > 0 ? c + 2 : t.lastIndexOf(' ') + 1;
+  return esc(t.slice(0, k)) + '<em>' + esc(t.slice(k)) + '</em>';
+}
 function placeCard(p) {
   const next = PLACES[(PLACES.indexOf(p) + 1) % PLACES.length], pr = p.principle;
   return '<article class="quote">'
     + `<p class="byline">${p.name}${pr ? ` · Principle ${pad2(pr.n)}` : ''}</p>`
-    + (pr ? `<h2 id="panel-title"${pr.title.length > 26 ? ' class="is-long"' : ''}>${pr.title}</h2><p class="line">${pr.line}</p>${pr.credit ? `<p class="credit">${pr.credit}</p>` : ''}`
-      : `<h2 id="panel-title">${p.name}</h2><p class="line">${p.note ?? ''}</p>`)
+    + (pr ? `<h2 id="panel-title"${pr.title.length > 26 ? ' class="is-long"' : ''}>${accent(pr.title)}</h2><p class="line">${esc(pr.line)}</p>${pr.credit ? `<p class="credit">${esc(pr.credit)}</p>` : ''}`
+      : `<h2 id="panel-title">${accent(p.name)}</h2><p class="line">${esc(p.note ?? '')}</p>`)
     + `<div class="actions"><button type="button" data-hop="${next.id}">Next: ${next.name} <span aria-hidden="true">→</span></button></div></article>`;
 }
 function openPanel(kind, destination = false) {
@@ -650,11 +656,12 @@ function openPanel(kind, destination = false) {
   dialog.classList.toggle('is-quote', !!place);
   dialog.classList.toggle('is-destination', destination || !!shot);
   content.innerHTML = place ? placeCard(place) : resume ? resumeScroll : CARDS[kind] ??
-    ('<article class="sheet"><p class="byline">Pilot’s log · Bayline</p><h2 id="panel-title">Hi, I’m Apoorva.</h2>'
+    ('<article class="sheet"><p class="byline">Pilot’s log · Bayline</p><h2 id="panel-title">Hi, I’m <em>Apoorva.</em></h2>'
       + '<p class="motto">builder. maker. tinkerer.</p>'
       + '<p>I work at the intersection of hardware and software, co-designing systems where the two meet for the best performance. When I’m not doing that, you’ll probably find me reverse engineering something, just for fun.</p>'
       + '<p>I’m also a keen photographer who loves chasing light like this dusk over the bay, and my favourite shots are on <a href="' + PX500 + '" target="_blank" rel="noopener">500px</a>.</p>'
       + '<p>Thanks for flying by. Take the waypoint tour, or <a href="' + EMAIL + '">say hello</a>.</p>'
+      + '<p class="aside">Ideas and words are mine — the renderings are all my bots’ doing!</p>'
       + '<div class="actions"><button type="button" data-open="resume">Read my résumé</button></div>' + links
       + '<p class="credits">Pilot characters are VRoid sample avatars by pixiv. Drop any .vrm file on the page to fly your own.</p></article>');
   if (resume && location.hash !== '#resume') history.replaceState(null, '', '#resume');
@@ -688,7 +695,12 @@ canvas.addEventListener('webglcontextlost', ev => ev.preventDefault());
 if (new URLSearchParams(location.search).has('debug')) window.__bay = { shot: (e, a, fov = 34, mirror = false) => { shot = e ? { eye: new V3(...e), at: new V3(...a), fov, mirror } : null; shotT = 0; }, feature: (...a) => boats.feature(...a), flight, world, camera };
 // Let the page paint its title first, then build the city.
 requestAnimationFrame(() => setTimeout(() => {
-  build();
+  try { build(); } catch (err) {
+    // If the scene can't be built, drop the loader and show the plain links instead.
+    console.error(err);
+    stage.classList.add('is-failed'); $('.fallback').hidden = false; pilotEl.hidden = true;
+    return;
+  }
   setPilotState('loading');
   pilot.load(PILOTS[pilotIndex].url, setPilotState);
   if (startHash === '#resume') openPanel('resume'); else if (startHash === '#about') openPanel('about');

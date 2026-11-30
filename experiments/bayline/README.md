@@ -104,7 +104,8 @@ overflow on the phone.
 - Pilots: VRoid sample avatars by pixiv / VRoid, with textures shrunk to 1024 px — see
   `assets/pilots/LICENSES.txt` for each model's terms (AvatarSample_C is free to use but not CC0).
 - three.js (MIT) and three-vrm (MIT): `assets/vendor/*-license.txt`.
-- Barlow Condensed and DM Sans (SIL Open Font License): `assets/*-license.txt`.
+- Playfair Display and DM Sans (SIL Open Font License): `assets/*-license.txt`. The name,
+  monogram, loading screen and cream/gold palette follow the "Above the Bay" prototype's type.
 - The sky panorama was cut from an image generated for this project; everything else in the
   scene is procedural.
 - "Those who are happiest are those who do the most for others" is Booker T. Washington's,

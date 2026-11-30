@@ -9,6 +9,8 @@
   <meta name="description" content="Hover above San Francisco at dusk with Apoorva. Turn from the Golden Gate to the Bay Bridge, and point at the pilot to meet him.">
   <title>Bayline — Apoorva’s Wayfinder</title>
   <link rel="icon" href="assets/compass.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/playfair-display.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/playfair-display-italic.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="resume.js" defer></script>
   <script type="importmap">
@@ -28,10 +30,15 @@
     <p id="instructions" class="sr-only">The aircraft flies a slow loop past the Golden Gate Bridge, downtown and the Bay Bridge on its own. The Résumé, LinkedIn and GitHub buttons fly you to the Golden Gate, downtown and the Bay Bridge and open there. The speed slider, its minus and plus buttons, or the minus and plus keys set the cruising speed. The Waypoints list, under the settings, flies to San Francisco landmarks, some with a principle I live by. T changes the time of day and P changes the pilot. Left and right arrow keys steer, up and down change altitude, and holding X builds speed. Drag or scroll to look around. Hover or focus the pilot for About me, résumé, writing, dashboards, projects, photos and a choice of pilot. You can also drop a .vrm character file on the page.</p>
     <canvas class="sky" aria-hidden="true"></canvas>
     <div class="grade" aria-hidden="true"></div>
+    <div class="loading" aria-hidden="true">
+      <p class="loading-mark">AK</p>
+      <p class="loading-cap">Finding a little perspective</p>
+      <span class="load-line"></span>
+    </div>
 
     <header class="lockup">
-      <p class="eyebrow">Wayfinder · Bayline</p>
-      <p class="name">Apoorva Karnik</p>
+      <p class="brand"><span class="monogram" aria-hidden="true">ak.</span><span class="brand-text">Bayline<small>Wayfinder · San Francisco at dusk</small></span></p>
+      <p class="name">Apoorva <em>Karnik</em></p>
       <p class="role">Platform architect — where hardware meets software</p>
       <nav class="sitenav" aria-label="Site">
         <a href="https://apoorvakarnik.top/blog">writing</a><a href="https://apoorvakarnik.top/dashboards">dashboards</a><a href="https://apoorvakarnik.top/projects">projects</a>

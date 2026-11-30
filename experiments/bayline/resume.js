@@ -1,7 +1,7 @@
 const resumeScroll = `<div class="scroll-text" tabindex="0" role="region" aria-label="Résumé document">
 <article class="parchment">
 <p class="document-kind">Curriculum vitae</p>
-<h2 id="panel-title">Apoorva Karnik</h2>
+<h2 id="panel-title">Apoorva <em>Karnik</em></h2>
 <p class="cv-intro">Platform architect and technical manager with 12+ years of experience in high-performance CPU modeling, pre- and post-silicon performance evaluation, and hardware–software co-optimization for CPU and GPU workloads.</p>
 <nav class="profile-links" aria-label="Résumé links"><a href="assets/Apoorva-Karnik-CV.pdf" download="Apoorva-Karnik-CV.pdf">Download PDF</a><a href="https://github.com/Apoorva87">GitHub</a></nav>
 <h3>Work experience</h3>
