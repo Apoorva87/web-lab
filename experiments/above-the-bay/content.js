@@ -9,9 +9,14 @@ export const content = {
     'I like getting to the bare bones of a problem: questioning assumptions, following the details, and building an understanding I can trust.',
     'Away from the screen, landscape photography gives me another reason to slow down, look closely, and find a different perspective.'
   ],
+  // The same links as Bayline's About panel.
   links: [
+    { label: 'Writing', url: 'https://apoorvakarnik.top/blog' },
+    { label: 'Dashboards', url: 'https://apoorvakarnik.top/dashboards' },
+    { label: 'Projects', url: 'https://apoorvakarnik.top/projects' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/apoorva-karnik-a1830738/' },
     { label: 'GitHub', url: 'https://github.com/Apoorva87' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/apoorva-karnik-a1830738/' }
+    { label: '500px', url: 'https://500px.com/p/apoorvakarnik1?view=photos' }
   ],
   thoughts: [
     { id: 'city', title: 'First principles', label: 'Go deeper', yaw: .43, pitch: .08, quote: 'Keep asking why until the pieces fit. Understanding begins where the easy explanation ends.' },

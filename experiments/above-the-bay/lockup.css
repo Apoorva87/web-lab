@@ -1,0 +1,47 @@
+/* The name, tagline and site links, matched to Bayline (experiments/bayline/styles.css):
+   same type, size, colours and position, so the two pages read as one person's site.
+   Loaded after style.css and personal.css so these rules win without editing them. */
+:root {
+  --gold: #f3d6ad; --dim: #f6efe6b3; --amber: #ffc46b;
+  --display: "Playfair Display", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* The header strip spans the width; let drags through to the panorama except on its controls. */
+header.chrome { padding: clamp(18px, 5vh, 52px) clamp(18px, 4vw, 56px); align-items: flex-start; pointer-events: none; }
+header.chrome .top-right, .lockup .name, .lockup .tagline, .lockup .sitenav { pointer-events: auto; }
+.hidden-ui header.chrome * { pointer-events: none !important; }
+
+.lockup { text-shadow: 0 2px 24px #0a0c2ccc; }
+/* The overlook's sun sits right behind the small lines, so they get a tighter halo than Bayline's dusk sky needs. */
+.lockup .tagline, .lockup .sitenav { text-shadow: 0 1px 2px #0a0c2ce6, 0 0 10px #0a0c2cb3, 0 2px 24px #0a0c2ccc; }
+.lockup p { margin: 0; }
+/* The name keeps the export's .brand hook: photo.js and app.js reset the view when it is clicked. */
+.lockup .name { display: block; width: max-content; font: 400 clamp(2.8rem, 6.6vw, 5.4rem)/.98 var(--display); letter-spacing: -.035em; color: var(--cream); }
+.lockup .name em { font-style: italic; color: var(--gold); }
+
+.role { font-size: clamp(.9rem, 1.4vw, 1.05rem); color: var(--dim); margin-top: .7em !important; line-height: 1.3; }
+/* Each role sits over what it runs on; the qualities appear on hover, focus or a tap. */
+.tagline { display: inline-grid !important; grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 1.25em; row-gap: .12em; cursor: default; border-radius: 4px; }
+.tagline b { font-weight: 400; letter-spacing: .04em; color: var(--cream); transition: color .3s; }
+.tagline i { font: italic 400 1.02em/1.2 var(--display); color: var(--gold); opacity: 0; transform: translateY(-.35em); transition: opacity .35s ease, transform .35s ease; }
+.tagline i:nth-of-type(2) { transition-delay: .07s; }
+.tagline i:nth-of-type(3) { transition-delay: .14s; }
+.tagline:hover i, .tagline:focus-visible i, .tagline.is-open i { opacity: 1; transform: none; }
+.tagline:hover b, .tagline.is-open b { color: #fff; }
+.tagline:focus-visible { outline: 2px solid var(--amber); outline-offset: 6px; }
+
+.sitenav { display: flex; gap: 1.4em; margin-top: .75em; font: .74rem/1 var(--mono); letter-spacing: .06em; }
+.sitenav a { padding: .5em 0; color: var(--dim); text-decoration: none; border-bottom: 1px solid transparent; }
+.sitenav a:hover, .sitenav a:focus-visible { color: var(--amber); border-bottom-color: var(--amber); }
+.lockup a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 650px) {
+  .lockup .name { font-size: clamp(2.2rem, 11.2vw, 2.8rem); }
+  .sitenav { flex-wrap: wrap; gap: .4em .9em; font-size: .66rem; letter-spacing: 0; }
+  /* The name block is taller than the old brand row, so the About pill and the intro move down. */
+  .personal-about { top: 184px; }
+  #intro { top: 240px; }
+}
